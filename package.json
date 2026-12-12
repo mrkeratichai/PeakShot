@@ -1,0 +1,13 @@
+{
+  "name": "peakshot-ai",
+  "version": "1.0.0",
+  "description": "PeakShot AI - Instagram Edition",
+  "scripts": {
+    "build": "echo 'Static build ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
