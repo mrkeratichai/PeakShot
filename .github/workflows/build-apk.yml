@@ -44,8 +44,9 @@ jobs:
       - name: Generate IG Video-to-Photo App Icon (Design 3)
         run: |
           RES_DIR="android/app/src/main/res"
-          # Remove default Capacitor raster icons so Android uses our custom vector icon
+          # Remove ALL default Capacitor launcher icons including drawable-v24
           rm -f $RES_DIR/mipmap-*/ic_launcher*.png $RES_DIR/mipmap-*/ic_launcher*.webp
+          rm -f $RES_DIR/drawable*/ic_launcher*.xml
 
           mkdir -p $RES_DIR/drawable $RES_DIR/mipmap-anydpi-v26
 
