@@ -30,16 +30,26 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Set Android App Version to 1.4.0
+      - name: Set Android App Version to 1.5.0
         run: |
           GRADLE_FILE="android/app/build.gradle"
-          sed -i 's/versionCode 1/versionCode 4/' $GRADLE_FILE
-          sed -i 's/versionName "1.0"/versionName "1.4.0"/' $GRADLE_FILE
+          sed -i 's/versionCode 1/versionCode 5/' $GRADLE_FILE
+          sed -i 's/versionName "1.0"/versionName "1.5.0"/' $GRADLE_FILE
 
       - name: Add Media Permissions to AndroidManifest.xml
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's/<application/<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" \/>\n    <application/' $MANIFEST
+
+      - name: Generate Fixed Debug Keystore
+        run: |
+          KEYSTORE_PATH="$HOME/.android/debug.keystore"
+          mkdir -p "$HOME/.android"
+          rm -f "$KEYSTORE_PATH"
+          keytool -genkey -v -keystore "$KEYSTORE_PATH" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Generate LEGO Red Video-to-Photo App Icon (Design 3)
         run: |
@@ -126,5 +136,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PeakShot-AI-Android-APK
+          name: PeakShot-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
