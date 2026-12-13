@@ -30,15 +30,21 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Set Android App Version to 1.4.0
+        run: |
+          GRADLE_FILE="android/app/build.gradle"
+          sed -i 's/versionCode 1/versionCode 4/' $GRADLE_FILE
+          sed -i 's/versionName "1.0"/versionName "1.4.0"/' $GRADLE_FILE
+
       - name: Add Media Permissions to AndroidManifest.xml
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's/<application/<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" \/>\n    <application/' $MANIFEST
 
-      - name: Generate IG Concept App Icon
+      - name: Generate IG Video-to-Photo App Icon (Design 3)
         run: |
           RES_DIR="android/app/src/main/res"
-          # Remove default Capacitor green/blue raster icons so Android uses our custom IG vector icon
+          # Remove default Capacitor raster icons so Android uses our custom vector icon
           rm -f $RES_DIR/mipmap-*/ic_launcher*.png $RES_DIR/mipmap-*/ic_launcher*.webp
 
           mkdir -p $RES_DIR/drawable $RES_DIR/mipmap-anydpi-v26
@@ -56,7 +62,7 @@ jobs:
           </shape>
           EOF
 
-          # 2. Foreground: IG Camera Frame + Peak Lightning Bolt (White)
+          # 2. Foreground: Filmstrip Video Card + Pop-out Tilted Photo Card (White)
           cat << 'EOF' > $RES_DIR/drawable/ic_launcher_foreground.xml
           <?xml version="1.0" encoding="utf-8"?>
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -64,22 +70,43 @@ jobs:
               android:height="108dp"
               android:viewportWidth="108"
               android:viewportHeight="108">
-              <!-- Outer Rounded Camera Frame -->
-              <path
-                  android:strokeColor="#FFFFFF"
-                  android:strokeWidth="5.5"
-                  android:strokeLineCap="round"
-                  android:strokeLineJoin="round"
-                  android:fillColor="#00000000"
-                  android:pathData="M38,26 L70,26 A12,12 0 0,1 82,38 L82,70 A12,12 0 0,1 70,82 L38,82 A12,12 0 0,1 26,70 L26,38 A12,12 0 0,1 38,26 Z" />
-              <!-- Top-Right Viewfinder Dot -->
+
+              <!-- Back Layer: Video Filmstrip Card with Sprocket Holes & Play Cutout -->
               <path
                   android:fillColor="#FFFFFF"
-                  android:pathData="M71,37 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0" />
-              <!-- Center Peak Lightning Bolt (AI Peak Capture) -->
-              <path
-                  android:fillColor="#FFFFFF"
-                  android:pathData="M56.5,38 L43.5,56 L53,56 L51.5,70 L64.5,52 L55,52 Z" />
+                  android:fillType="evenOdd"
+                  android:pathData="
+                      M30,31 H64 A4,4 0 0,1 68,35 V44.5 L57,41.5 A5,5 0 0,0 51,45 L46.5,63 H30 A4,4 0 0,1 26,59 V35 A4,4 0 0,1 30,31 Z
+                      M31,34.5 V37.5 H34.5 V34.5 Z
+                      M38.5,34.5 V37.5 H42 V34.5 Z
+                      M46,34.5 V37.5 H49.5 V34.5 Z
+                      M53.5,34.5 V37.5 H57 V34.5 Z
+                      M61,34.5 V37.5 H64.5 V34.5 Z
+                      M31,56.5 V59.5 H34.5 V56.5 Z
+                      M38.5,56.5 V59.5 H42 V56.5 Z
+                      M43,41.5 V52.5 L52,47 Z" />
+
+              <!-- Front Layer: Tilted Pop-out Photo Card (Rotated +14 deg around center 65,61) -->
+              <group
+                  android:rotation="14"
+                  android:pivotX="65"
+                  android:pivotY="61">
+                  <!-- Outer White Photo Frame + Inner Picture Cutout -->
+                  <path
+                      android:fillColor="#FFFFFF"
+                      android:fillType="evenOdd"
+                      android:pathData="
+                          M52,45 H78 A3.5,3.5 0 0,1 81.5,48.5 V74.5 A3.5,3.5 0 0,1 78,78 H52 A3.5,3.5 0 0,1 48.5,74.5 V48.5 A3.5,3.5 0 0,1 52,45 Z
+                          M52.5,49 V70.5 H77.5 V49 Z" />
+                  <!-- Mountain Landscape Silhouette inside Photo -->
+                  <path
+                      android:fillColor="#FFFFFF"
+                      android:pathData="M52.5,70.5 L61,59.5 L66.5,65.5 L71,61 L77.5,70.5 Z" />
+                  <!-- Sun Circle inside Photo -->
+                  <path
+                      android:fillColor="#FFFFFF"
+                      android:pathData="M71.5,54.5 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+              </group>
           </vector>
           EOF
 
