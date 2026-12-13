@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PeakShot AI - Instagram Edition</title>
+  <title>PeakShot AI v1.4.0 - Instagram Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
@@ -82,17 +82,17 @@
 
   <!-- Top Header -->
   <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-[#262626] px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-lg ig-gradient flex items-center justify-center shadow-md">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg ig-gradient flex items-center justify-center shadow-md shrink-0">
         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
         </svg>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 flex-wrap">
         <span class="font-bold text-base tracking-tight text-white">PeakShot AI</span>
-        <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#1c1c1e] text-[#a8a8a8] border border-[#262626]">IG Studio</span>
+        <span id="header-version-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#1c1c1e] text-emerald-400 border border-[#262626]">v1.4.0</span>
       </div>
     </div>
 
@@ -130,6 +130,10 @@
         <span>Upload วิดีโอ</span>
       </label>
       <input id="video-input" type="file" accept="video/*" class="hidden" />
+
+      <div id="footer-version-text" class="mt-6 text-[11px] font-mono text-[#737373]">
+        PeakShot AI • v1.4.0 (IG Studio)
+      </div>
     </div>
   </main>
 
@@ -147,10 +151,10 @@
         </div>
 
         <div class="relative bg-black flex items-center justify-center min-h-[260px] max-h-[52vh]">
-          <video id="main-video" class="w-full max-h-[52vh] object-contain" playsinline muted preload="auto"></video>
-          <div id="video-loading-overlay" class="absolute inset-0 bg-black/75 flex flex-col items-center justify-center gap-2">
+          <video id="main-video" class="w-full max-h-[52vh] object-contain bg-black" playsinline webkit-playsinline muted preload="auto" poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="></video>
+          <div id="video-loading-overlay" class="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-2">
             <div class="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
-            <span class="text-xs text-[#a8a8a8]">กำลังเตรียมวิดีโอ...</span>
+            <span class="text-xs text-[#a8a8a8]">กำลังเตรียมเฟรมแรกของวิดีโอ...</span>
           </div>
         </div>
 
@@ -261,7 +265,7 @@
     </section>
   </div>
 
-  <!-- MODAL: PHOTO EDITOR (FULL-PAGE SCROLL WITHOUT LOCKED IMAGE OR INNER SCROLLBAR) -->
+  <!-- MODAL: PHOTO EDITOR (FULL-PAGE SCROLL + PAN & PINCH-TO-ZOOM) -->
   <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-black overflow-y-auto overscroll-contain">
     <div class="min-h-full flex flex-col max-w-xl mx-auto">
 
@@ -290,32 +294,50 @@
         <div id="batch-filmstrip" class="flex items-center gap-3 overflow-x-auto no-scrollbar py-1"></div>
       </div>
 
-      <!-- Natural Flowing Canvas Preview Area (Scrolls with the page) -->
-      <div class="w-full bg-black flex items-center justify-center px-4 py-4">
-        <canvas id="editor-canvas" class="max-w-full max-h-[55vh] rounded-xl shadow-2xl border border-[#262626]"></canvas>
+      <!-- Interactive Pan & Zoom Canvas Preview Area -->
+      <div class="w-full bg-black flex flex-col items-center justify-center px-4 pt-4 pb-2">
+        <div class="relative flex items-center justify-center">
+          <canvas id="editor-canvas" style="touch-action: none;" class="max-w-full max-h-[55vh] rounded-xl shadow-2xl border border-[#262626] cursor-grab active:cursor-grabbing"></canvas>
+        </div>
+        <div id="pan-zoom-hint" class="mt-2 text-[11px] text-[#a8a8a8] flex items-center gap-1.5">
+          <span>ลากนิ้วบนภาพเพื่อเลื่อนขึ้น-ลง-ซ้าย-ขวา • จีบนิ้วเพื่อซูม</span>
+        </div>
       </div>
 
-      <!-- Bottom Controls: 3 Icon Tabs + Collapsible Submenus (Part of main page flow) -->
+      <!-- Bottom Controls: 3 Icon Tabs + Collapsible Submenus -->
       <div class="flex-1 bg-[#121212] border-t border-[#262626] p-4 pb-10 flex flex-col gap-3.5 rounded-t-2xl">
         
-        <!-- Submenu 1: Aspect Ratio -->
-        <div id="submenu-ratio" class="hidden grid grid-cols-4 gap-2 pb-1">
-          <button onclick="setAspectRatio('full')" data-ratio="full" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
-            <span class="font-bold">Full</span>
-            <span class="text-[10px] text-[#a8a8a8]">ต้นฉบับ</span>
-          </button>
-          <button onclick="setAspectRatio('4:5')" data-ratio="4:5" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
-            <span class="font-bold">4:5</span>
-            <span class="text-[10px] text-[#a8a8a8]">IG Post</span>
-          </button>
-          <button onclick="setAspectRatio('9:16')" data-ratio="9:16" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
-            <span class="font-bold">9:16</span>
-            <span class="text-[10px] text-[#a8a8a8]">Reels/Story</span>
-          </button>
-          <button onclick="setAspectRatio('1:1')" data-ratio="1:1" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
-            <span class="font-bold">1:1</span>
-            <span class="text-[10px] text-[#a8a8a8]">จัตุรัส</span>
-          </button>
+        <!-- Submenu 1: Aspect Ratio + Zoom Slider & Reset Position -->
+        <div id="submenu-ratio" class="hidden flex flex-col gap-3 pb-1">
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="setAspectRatio('full')" data-ratio="full" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
+              <span class="font-bold">Full</span>
+              <span class="text-[10px] text-[#a8a8a8]">ต้นฉบับ</span>
+            </button>
+            <button onclick="setAspectRatio('4:5')" data-ratio="4:5" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
+              <span class="font-bold">4:5</span>
+              <span class="text-[10px] text-[#a8a8a8]">IG Post</span>
+            </button>
+            <button onclick="setAspectRatio('9:16')" data-ratio="9:16" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
+              <span class="font-bold">9:16</span>
+              <span class="text-[10px] text-[#a8a8a8]">Reels/Story</span>
+            </button>
+            <button onclick="setAspectRatio('1:1')" data-ratio="1:1" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
+              <span class="font-bold">1:1</span>
+              <span class="text-[10px] text-[#a8a8a8]">จัตุรัส</span>
+            </button>
+          </div>
+
+          <!-- Zoom Slider & Center Reset -->
+          <div class="bg-[#1c1c1e] rounded-xl p-3 border border-[#262626] flex flex-col gap-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#a8a8a8]">ซูมเข้า-ออก (Zoom): <strong id="val-zoom" class="text-white font-mono">1.00x</strong></span>
+              <button onclick="resetPanZoom()" class="text-[11px] font-semibold text-[#0095f6] active:opacity-75">
+                จัดกึ่งกลาง / รีเซ็ตซูม
+              </button>
+            </div>
+            <input id="slider-zoom" type="range" min="1" max="3" step="0.02" value="1" oninput="updateZoomFromSlider(this.value)" />
+          </div>
         </div>
 
         <!-- Submenu 2: 8 Filters -->
@@ -411,7 +433,8 @@
   <canvas id="work-canvas" class="hidden"></canvas>
 
   <script>
-    const STORAGE_KEY = 'peakshot_ig_prefs_v2';
+    const APP_VERSION = 'v1.4.0';
+    const STORAGE_KEY = 'peakshot_ig_prefs_v1_4';
 
     const DEFAULT_PREFS = {
       shotCount: 12,
@@ -430,13 +453,18 @@
     let activeEditorIds = [];
     let currentEditingId = null;
     let activeToolTab = null;
+    let firstFrameRendered = false;
 
     const video = document.getElementById('main-video');
     const scrubber = document.getElementById('video-scrubber');
     const videoInput = document.getElementById('video-input');
+    const editorCanvas = document.getElementById('editor-canvas');
 
     document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('header-version-badge').textContent = APP_VERSION;
+      document.getElementById('footer-version-text').textContent = `PeakShot AI • ${APP_VERSION} (IG Studio)`;
       applyPrefsToUI();
+      setupCanvasPanZoomGestures();
       if (isCapacitorNative()) {
         try {
           const { Filesystem } = window.Capacitor.Plugins;
@@ -477,7 +505,7 @@
       currentPrefs = { ...DEFAULT_PREFS };
       localStorage.removeItem(STORAGE_KEY);
       applyPrefsToUI();
-      showToast('รีเซ็ตค่าเริ่มต้น (12 ภาพ) เรียบร้อยแล้ว');
+      showToast(`รีเซ็ตค่าเริ่มต้น (${APP_VERSION}) เรียบร้อยแล้ว`);
     }
 
     function applyPrefsToUI() {
@@ -530,6 +558,7 @@
       videoFileUrl = URL.createObjectURL(file);
 
       shots = [];
+      firstFrameRendered = false;
       document.getElementById('upload-view').classList.add('hidden');
       document.getElementById('workspace-view').classList.remove('hidden');
       document.getElementById('scanner-section').classList.remove('hidden');
@@ -543,9 +572,8 @@
       video.src = videoFileUrl;
       video.load();
 
-      const onVideoReady = () => {
+      const updateMetaUI = () => {
         if (video.videoWidth > 0) {
-          document.getElementById('video-loading-overlay').classList.add('hidden');
           const dur = isFinite(video.duration) ? formatTime(video.duration) : 'พร้อมใช้งาน';
           document.getElementById('video-meta').textContent = `${dur} • ${video.videoHeight}p`;
           if (isFinite(video.duration)) {
@@ -555,9 +583,35 @@
         }
       };
 
-      video.onloadedmetadata = onVideoReady;
-      video.onloadeddata = onVideoReady;
-      video.oncanplay = onVideoReady;
+      const forceRenderFirstFrame = () => {
+        updateMetaUI();
+        if (firstFrameRendered || video.videoWidth === 0) return;
+
+        const targetStart = (isFinite(video.duration) && video.duration > 0.1) ? 0.05 : 0.01;
+        const onFirstSeeked = () => {
+          video.removeEventListener('seeked', onFirstSeeked);
+          firstFrameRendered = true;
+          document.getElementById('video-loading-overlay').classList.add('hidden');
+        };
+
+        video.addEventListener('seeked', onFirstSeeked);
+        try {
+          video.currentTime = targetStart;
+        } catch (e) {
+          document.getElementById('video-loading-overlay').classList.add('hidden');
+        }
+
+        setTimeout(() => {
+          if (!firstFrameRendered) {
+            firstFrameRendered = true;
+            document.getElementById('video-loading-overlay').classList.add('hidden');
+          }
+        }, 1200);
+      };
+
+      video.onloadedmetadata = updateMetaUI;
+      video.onloadeddata = forceRenderFirstFrame;
+      video.oncanplay = forceRenderFirstFrame;
     }
 
     function resetToUpload() {
@@ -604,12 +658,20 @@
       const ctx = canvas.getContext('2d');
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+      const imgObj = new Image();
+      imgObj.src = dataUrl;
+
       return {
         id: 'shot_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
         time: timeSec,
         sharpness: sharpnessScore,
-        dataUrl: canvas.toDataURL('image/jpeg', 0.95),
+        dataUrl,
+        imgObj,
         ratio: currentPrefs.aspectRatio,
+        zoom: 1.0,
+        panX: 0,
+        panY: 0,
         filter: currentPrefs.filter,
         lux: currentPrefs.lux,
         warmth: currentPrefs.warmth,
@@ -883,6 +945,9 @@
         btn.classList.toggle('bg-[#262626]', active);
       });
 
+      document.getElementById('slider-zoom').value = shot.zoom || 1;
+      document.getElementById('val-zoom').textContent = `${(shot.zoom || 1).toFixed(2)}x`;
+
       ['lux', 'warmth', 'highlights', 'shadows'].forEach(key => {
         document.getElementById(`slider-${key}`).value = shot[key];
         document.getElementById(`val-${key}`).textContent = shot[key];
@@ -917,6 +982,25 @@
       loadShotIntoEditor(currentEditingId);
     }
 
+    function updateZoomFromSlider(val) {
+      const shot = shots.find(s => s.id === currentEditingId);
+      if (!shot) return;
+      shot.zoom = Math.max(1, Math.min(3, parseFloat(val) || 1));
+      document.getElementById('val-zoom').textContent = `${shot.zoom.toFixed(2)}x`;
+      renderCanvasPreview(shot);
+    }
+
+    function resetPanZoom() {
+      const shot = shots.find(s => s.id === currentEditingId);
+      if (!shot) return;
+      shot.zoom = 1.0;
+      shot.panX = 0;
+      shot.panY = 0;
+      document.getElementById('slider-zoom').value = 1;
+      document.getElementById('val-zoom').textContent = '1.00x';
+      renderCanvasPreview(shot);
+    }
+
     function setFilter(filter) {
       const shot = shots.find(s => s.id === currentEditingId);
       if (!shot) return;
@@ -944,6 +1028,9 @@
         const target = shots.find(s => s.id === id);
         if (target) {
           target.ratio = source.ratio;
+          target.zoom = source.zoom;
+          target.panX = source.panX;
+          target.panY = source.panY;
           target.filter = source.filter;
           target.lux = source.lux;
           target.warmth = source.warmth;
@@ -951,96 +1038,243 @@
           target.shadows = source.shadows;
         }
       });
-      showToast(`นำการตั้งค่าไปใช้กับทั้ง ${activeEditorIds.length} รูปแล้ว`);
+      showToast(`นำการตั้งค่าและตำแหน่งครอปไปใช้กับทั้ง ${activeEditorIds.length} รูปแล้ว`);
     }
 
-    function renderEditedImageToCanvas(shot, targetCanvas) {
+    // INTERACTIVE PAN & PINCH-TO-ZOOM GESTURES ON EDITOR CANVAS
+    function getCropGeometry(srcW, srcH, ratio, zoom, panX, panY) {
+      let baseW = srcW;
+      let baseH = srcH;
+
+      if (ratio === '4:5') {
+        if (srcW / srcH > 0.8) baseW = Math.round(srcH * 0.8);
+        else baseH = Math.round(srcW / 0.8);
+      } else if (ratio === '9:16') {
+        if (srcW / srcH > 9 / 16) baseW = Math.round(srcH * (9 / 16));
+        else baseH = Math.round(srcW / (9 / 16));
+      } else if (ratio === '1:1') {
+        const side = Math.min(srcW, srcH);
+        baseW = side;
+        baseH = side;
+      }
+
+      const z = Math.max(1, Math.min(3, zoom || 1));
+      const cropW = Math.max(1, Math.round(baseW / z));
+      const cropH = Math.max(1, Math.round(baseH / z));
+
+      const maxOffsetX = Math.max(0, (srcW - cropW) / 2);
+      const maxOffsetY = Math.max(0, (srcH - cropH) / 2);
+
+      const clampedPanX = Math.max(-1, Math.min(1, panX || 0));
+      const clampedPanY = Math.max(-1, Math.min(1, panY || 0));
+
+      const sx = Math.round((srcW - cropW) / 2 - clampedPanX * maxOffsetX);
+      const sy = Math.round((srcH - cropH) / 2 - clampedPanY * maxOffsetY);
+
+      return { baseW, baseH, cropW, cropH, sx, sy, maxOffsetX, maxOffsetY };
+    }
+
+    function setupCanvasPanZoomGestures() {
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let startPanX = 0;
+      let startPanY = 0;
+      let initialPinchDist = 0;
+      let startZoom = 1;
+
+      const getDistance = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+      const applyDragDelta = (dxClient, dyClient) => {
+        const shot = shots.find(s => s.id === currentEditingId);
+        if (!shot || !shot.imgObj || !shot.imgObj.width) return;
+
+        const rect = editorCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const geom = getCropGeometry(shot.imgObj.width, shot.imgObj.height, shot.ratio, shot.zoom, shot.panX, shot.panY);
+
+        if (geom.maxOffsetX > 0) {
+          const srcDx = (dxClient / rect.width) * geom.cropW;
+          shot.panX = Math.max(-1, Math.min(1, startPanX + srcDx / geom.maxOffsetX));
+        } else {
+          shot.panX = 0;
+        }
+
+        if (geom.maxOffsetY > 0) {
+          const srcDy = (dyClient / rect.height) * geom.cropH;
+          shot.panY = Math.max(-1, Math.min(1, startPanY + srcDy / geom.maxOffsetY));
+        } else {
+          shot.panY = 0;
+        }
+
+        renderCanvasPreview(shot);
+      };
+
+      editorCanvas.addEventListener('touchstart', (e) => {
+        const shot = shots.find(s => s.id === currentEditingId);
+        if (!shot) return;
+        e.preventDefault();
+
+        if (e.touches.length === 1) {
+          isDragging = true;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          startPanX = shot.panX || 0;
+          startPanY = shot.panY || 0;
+        } else if (e.touches.length === 2) {
+          isDragging = false;
+          initialPinchDist = getDistance(e.touches[0], e.touches[1]);
+          startZoom = shot.zoom || 1;
+        }
+      }, { passive: false });
+
+      editorCanvas.addEventListener('touchmove', (e) => {
+        const shot = shots.find(s => s.id === currentEditingId);
+        if (!shot) return;
+        e.preventDefault();
+
+        if (e.touches.length === 1 && isDragging) {
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          applyDragDelta(dx, dy);
+        } else if (e.touches.length === 2 && initialPinchDist > 0) {
+          const currentDist = getDistance(e.touches[0], e.touches[1]);
+          const scale = currentDist / initialPinchDist;
+          shot.zoom = Math.max(1, Math.min(3, startZoom * scale));
+          document.getElementById('slider-zoom').value = shot.zoom;
+          document.getElementById('val-zoom').textContent = `${shot.zoom.toFixed(2)}x`;
+          renderCanvasPreview(shot);
+        }
+      }, { passive: false });
+
+      editorCanvas.addEventListener('touchend', (e) => {
+        if (e.touches.length === 0) {
+          isDragging = false;
+          initialPinchDist = 0;
+        } else if (e.touches.length === 1) {
+          const shot = shots.find(s => s.id === currentEditingId);
+          isDragging = true;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          startPanX = shot ? (shot.panX || 0) : 0;
+          startPanY = shot ? (shot.panY || 0) : 0;
+          initialPinchDist = 0;
+        }
+      });
+
+      editorCanvas.addEventListener('mousedown', (e) => {
+        const shot = shots.find(s => s.id === currentEditingId);
+        if (!shot) return;
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startPanX = shot.panX || 0;
+        startPanY = shot.panY || 0;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        applyDragDelta(e.clientX - startX, e.clientY - startY);
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      editorCanvas.addEventListener('wheel', (e) => {
+        const shot = shots.find(s => s.id === currentEditingId);
+        if (!shot) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.1 : -0.1;
+        shot.zoom = Math.max(1, Math.min(3, (shot.zoom || 1) + delta));
+        document.getElementById('slider-zoom').value = shot.zoom;
+        document.getElementById('val-zoom').textContent = `${shot.zoom.toFixed(2)}x`;
+        renderCanvasPreview(shot);
+      }, { passive: false });
+    }
+
+    function ensureShotImageLoaded(shot) {
       return new Promise((resolve) => {
+        if (shot.imgObj && shot.imgObj.complete && shot.imgObj.naturalWidth > 0) {
+          resolve(shot.imgObj);
+          return;
+        }
         const img = new Image();
         img.onload = () => {
-          const srcW = img.width;
-          const srcH = img.height;
-          let cropW = srcW;
-          let cropH = srcH;
-
-          if (shot.ratio === '4:5') {
-            if (srcW / srcH > 0.8) cropW = Math.round(srcH * 0.8);
-            else cropH = Math.round(srcW / 0.8);
-          } else if (shot.ratio === '9:16') {
-            if (srcW / srcH > 9 / 16) cropW = Math.round(srcH * (9 / 16));
-            else cropH = Math.round(srcW / (9 / 16));
-          } else if (shot.ratio === '1:1') {
-            const side = Math.min(srcW, srcH);
-            cropW = side;
-            cropH = side;
-          }
-
-          const sx = Math.round((srcW - cropW) / 2);
-          const sy = Math.round((srcH - cropH) / 2);
-
-          targetCanvas.width = cropW;
-          targetCanvas.height = cropH;
-          const ctx = targetCanvas.getContext('2d', { willReadFrequently: true });
-
-          const filterMap = {
-            normal: 'none',
-            ig_clarendon: 'contrast(1.18) saturate(1.25) brightness(1.04)',
-            ig_juno: 'contrast(1.12) saturate(1.3) sepia(0.12)',
-            ig_lark: 'brightness(1.08) contrast(0.95) saturate(1.15)',
-            tt_vivid: 'contrast(1.22) saturate(1.38) brightness(1.03)',
-            tt_gym: 'contrast(1.3) saturate(1.1) brightness(0.98)',
-            tt_warm: 'sepia(0.22) saturate(1.28) contrast(1.08)',
-            bw_noir: 'grayscale(1) contrast(1.35) brightness(1.02)'
-          };
-
-          const luxContrast = 1 + (shot.lux / 100) * 0.28;
-          const luxSaturate = 1 + (shot.lux / 100) * 0.18;
-          const baseFilter = filterMap[shot.filter] || 'none';
-          ctx.filter = `${baseFilter === 'none' ? '' : baseFilter + ' '}contrast(${luxContrast.toFixed(2)}) saturate(${luxSaturate.toFixed(2)})`;
-
-          ctx.drawImage(img, sx, sy, cropW, cropH, 0, 0, cropW, cropH);
-          ctx.filter = 'none';
-
-          if (shot.warmth !== 0 || shot.highlights !== 0 || shot.shadows !== 0) {
-            const frame = ctx.getImageData(0, 0, cropW, cropH);
-            const d = frame.data;
-            const wShift = shot.warmth * 0.6;
-            const hiShift = shot.highlights * 0.5;
-            const shShift = shot.shadows * 0.5;
-
-            for (let i = 0; i < d.length; i += 4) {
-              let r = d[i];
-              let g = d[i + 1];
-              let b = d[i + 2];
-
-              r += wShift;
-              b -= wShift;
-
-              const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-              if (lum > 0.5) {
-                const factor = (lum - 0.5) * 2 * hiShift;
-                r += factor; g += factor; b += factor;
-              } else {
-                const factor = (0.5 - lum) * 2 * shShift;
-                r += factor; g += factor; b += factor;
-              }
-
-              d[i] = Math.min(255, Math.max(0, r));
-              d[i + 1] = Math.min(255, Math.max(0, g));
-              d[i + 2] = Math.min(255, Math.max(0, b));
-            }
-            ctx.putImageData(frame, 0, 0);
-          }
-
-          resolve(targetCanvas);
+          shot.imgObj = img;
+          resolve(img);
         };
         img.src = shot.dataUrl;
       });
     }
 
+    async function renderEditedImageToCanvas(shot, targetCanvas) {
+      const img = await ensureShotImageLoaded(shot);
+      const srcW = img.naturalWidth || img.width;
+      const srcH = img.naturalHeight || img.height;
+
+      const geom = getCropGeometry(srcW, srcH, shot.ratio, shot.zoom, shot.panX, shot.panY);
+
+      targetCanvas.width = geom.baseW;
+      targetCanvas.height = geom.baseH;
+      const ctx = targetCanvas.getContext('2d', { willReadFrequently: true });
+
+      const filterMap = {
+        normal: 'none',
+        ig_clarendon: 'contrast(1.18) saturate(1.25) brightness(1.04)',
+        ig_juno: 'contrast(1.12) saturate(1.3) sepia(0.12)',
+        ig_lark: 'brightness(1.08) contrast(0.95) saturate(1.15)',
+        tt_vivid: 'contrast(1.22) saturate(1.38) brightness(1.03)',
+        tt_gym: 'contrast(1.3) saturate(1.1) brightness(0.98)',
+        tt_warm: 'sepia(0.22) saturate(1.28) contrast(1.08)',
+        bw_noir: 'grayscale(1) contrast(1.35) brightness(1.02)'
+      };
+
+      const luxContrast = 1 + (shot.lux / 100) * 0.28;
+      const luxSaturate = 1 + (shot.lux / 100) * 0.18;
+      const baseFilter = filterMap[shot.filter] || 'none';
+      ctx.filter = `${baseFilter === 'none' ? '' : baseFilter + ' '}contrast(${luxContrast.toFixed(2)}) saturate(${luxSaturate.toFixed(2)})`;
+
+      ctx.drawImage(img, geom.sx, geom.sy, geom.cropW, geom.cropH, 0, 0, geom.baseW, geom.baseH);
+      ctx.filter = 'none';
+
+      if (shot.warmth !== 0 || shot.highlights !== 0 || shot.shadows !== 0) {
+        const frame = ctx.getImageData(0, 0, geom.baseW, geom.baseH);
+        const d = frame.data;
+        const wShift = shot.warmth * 0.6;
+        const hiShift = shot.highlights * 0.5;
+        const shShift = shot.shadows * 0.5;
+
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i];
+          let g = d[i + 1];
+          let b = d[i + 2];
+
+          r += wShift;
+          b -= wShift;
+
+          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          if (lum > 0.5) {
+            const factor = (lum - 0.5) * 2 * hiShift;
+            r += factor; g += factor; b += factor;
+          } else {
+            const factor = (0.5 - lum) * 2 * shShift;
+            r += factor; g += factor; b += factor;
+          }
+
+          d[i] = Math.min(255, Math.max(0, r));
+          d[i + 1] = Math.min(255, Math.max(0, g));
+          d[i + 2] = Math.min(255, Math.max(0, b));
+        }
+        ctx.putImageData(frame, 0, 0);
+      }
+
+      return targetCanvas;
+    }
+
     async function renderCanvasPreview(shot) {
-      const previewCanvas = document.getElementById('editor-canvas');
-      await renderEditedImageToCanvas(shot, previewCanvas);
+      await renderEditedImageToCanvas(shot, editorCanvas);
     }
 
     // NATIVE ANDROID (CAPACITOR) & WEB EXPORT ENGINE
@@ -1062,7 +1296,7 @@
             zip.file(`PeakShot_${i + 1}_${Math.round(exportList[i].time * 10)}s.jpg`, base64, { base64: true });
           }
 
-          const zipFilename = `PeakShot_IG_${Date.now()}.zip`;
+          const zipFilename = `PeakShot_IG_${APP_VERSION}_${Date.now()}.zip`;
 
           if (isCapacitorNative()) {
             const zipBase64 = await zip.generateAsync({ type: 'base64' });
