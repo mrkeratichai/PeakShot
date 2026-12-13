@@ -41,7 +41,7 @@ jobs:
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's/<application/<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" \/>\n    <application/' $MANIFEST
 
-      - name: Generate IG Video-to-Photo App Icon (Design 3)
+      - name: Generate LEGO Red Video-to-Photo App Icon (Design 3)
         run: |
           RES_DIR="android/app/src/main/res"
           # Remove ALL default Capacitor launcher icons including drawable-v24
@@ -50,16 +50,11 @@ jobs:
 
           mkdir -p $RES_DIR/drawable $RES_DIR/mipmap-anydpi-v26
 
-          # 1. Background: Instagram Signature Gradient (#F09433 -> #DC2743 -> #BC1888)
+          # 1. Background: Solid LEGO Signature Red (#E3000B)
           cat << 'EOF' > $RES_DIR/drawable/ic_launcher_background.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-              <gradient
-                  android:type="linear"
-                  android:angle="45"
-                  android:startColor="#F09433"
-                  android:centerColor="#DC2743"
-                  android:endColor="#BC1888" />
+              <solid android:color="#E3000B" />
           </shape>
           EOF
 
