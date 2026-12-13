@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="th" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PeakShot AI v1.5.0 - Instagram Light Edition</title>
+  <title>PeakShot AI v1.5.0 - Red Studio Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap');
 
     :root {
-      --ig-bg: #ffffff;
-      --ig-surface: #ffffff;
-      --ig-elevated: #efefef;
-      --ig-subtle: #fafafa;
-      --ig-border: #dbdbdb;
-      --ig-text: #000000;
-      --ig-muted: #737373;
-      --ig-blue: #0095f6;
+      --app-bg: #000000;
+      --app-surface: #121212;
+      --app-elevated: #1c1c1e;
+      --app-border: #262626;
+      --app-text: #f5f5f5;
+      --app-muted: #a8a8a8;
+      --lego-red: #E3000B;
+      --lego-red-dark: #B30009;
     }
 
     * {
@@ -26,9 +26,9 @@
     }
 
     body {
-      background-color: var(--ig-bg);
-      color: var(--ig-text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--app-bg);
+      color: var(--app-text);
+      font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
       padding: 0;
       padding-top: env(safe-area-inset-top);
@@ -36,24 +36,24 @@
       overflow-x: hidden;
     }
 
-    .ig-gradient {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    .brand-red-gradient {
+      background: linear-gradient(135deg, #FF1A25 0%, #E3000B 55%, #B30009 100%);
     }
 
-    .ig-ring {
-      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    .brand-red-ring {
+      background: linear-gradient(135deg, #FF2A35, #E3000B, #990007);
       padding: 2.5px;
     }
 
-    .ig-card {
-      background-color: var(--ig-surface);
-      border: 1px solid var(--ig-border);
+    .app-card {
+      background-color: var(--app-surface);
+      border: 1px solid var(--app-border);
     }
 
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: #dbdbdb;
+      background: #262626;
       height: 4px;
       border-radius: 999px;
       outline: none;
@@ -65,10 +65,10 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #000000;
+      background: #E3000B;
       border: 2px solid #ffffff;
       cursor: pointer;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -80,156 +80,157 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-white text-black">
+<body class="min-h-screen flex flex-col">
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#dbdbdb] px-4 py-3 flex items-center justify-between">
+  <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-[#262626] px-4 py-3 flex items-center justify-between">
     <div class="flex items-center gap-2">
-      <div class="w-8 h-8 rounded-lg ig-gradient flex items-center justify-center shadow-sm shrink-0">
-        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      <!-- App Icon Mini Badge (LEGO Red + Video-to-Photo) -->
+      <div class="w-8 h-8 rounded-lg bg-[#E3000B] flex items-center justify-center shadow-md shrink-0 border border-white/15">
+        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M4 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h6.5l1.2-4.5a2 2 0 0 1 2.4-1.4L18 12.1V7a2 2 0 0 0-2-2H4zm1 2h2v2H5V7zm4 0h2v2H9V7zm4 0h2v2h-2V7zM5 13h2v2H5v-2zm3-3.5 3.5 2-3.5 2v-4z"/>
+          <path d="M13.5 11.2a1.5 1.5 0 0 0-1.8 1.1l-1.4 5.5a1.5 1.5 0 0 0 1.1 1.8l5.5 1.4a1.5 1.5 0 0 0 1.8-1.1l1.4-5.5a1.5 1.5 0 0 0-1.1-1.8l-5.5-1.4zm.7 1.8 4.2 1.1-.8 3.2-1.4-1.8-1.5 1.1-.9-1.2-1.1 1.4.5-2.1 1-1.7z"/>
         </svg>
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
-        <span class="font-bold text-base tracking-tight text-black">PeakShot AI</span>
-        <span id="header-version-badge" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#efefef] text-emerald-600 border border-[#dbdbdb]">v1.5.0</span>
+        <span class="font-bold text-base tracking-tight text-white">PeakShot AI</span>
+        <span id="header-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#E3000B]/20 text-[#FF3B44] border border-[#E3000B]/50">v1.5.0</span>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
-      <button id="btn-reset-prefs" onclick="resetStoredPreferences()" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-[#efefef] text-[#262626] hover:bg-[#e5e5e5] transition">
-        Reset Defaults
+      <button id="btn-reset-prefs" onclick="resetStoredPreferences()" class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-[#1c1c1e] text-[#a8a8a8] hover:text-white border border-[#262626] transition">
+        รีเซ็ตค่าจำล่าสุด
       </button>
-      <button id="btn-change-video" onclick="resetToUpload()" class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#efefef] text-black hover:bg-[#e5e5e5] active:scale-95 transition">
-        New Video
+      <button id="btn-change-video" onclick="resetToUpload()" class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1c1c1e] text-white border border-[#262626] active:scale-95 transition">
+        เปลี่ยนคลิปใหม่
       </button>
     </div>
   </header>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[90vw] px-4 py-2.5 rounded-full bg-[#262626] text-white text-xs font-medium shadow-xl text-center transition-all">
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[90vw] px-4 py-2.5 rounded-full bg-[#1c1c1e] text-white text-xs font-medium shadow-2xl border border-[#E3000B]/60 text-center transition-all">
   </div>
 
   <!-- SCREEN 1: UPLOAD VIEW -->
-  <main id="upload-view" class="flex-1 flex flex-col items-center justify-center p-6 bg-[#fafafa]">
-    <div id="drop-zone" class="w-full max-w-md ig-card rounded-3xl p-8 flex flex-col items-center text-center shadow-sm transition-all">
-      <div class="w-20 h-20 rounded-full ig-gradient flex items-center justify-center mb-5 shadow-md">
-        <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+  <main id="upload-view" class="flex-1 flex flex-col items-center justify-center p-6">
+    <div id="drop-zone" class="w-full max-w-md app-card rounded-3xl p-8 flex flex-col items-center text-center transition-all">
+      <div class="w-20 h-20 rounded-2xl bg-[#E3000B] flex items-center justify-center mb-5 shadow-lg shadow-[#E3000B]/30 border border-white/15">
+        <svg class="w-11 h-11 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M4 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h6.5l1.2-4.5a2 2 0 0 1 2.4-1.4L18 12.1V7a2 2 0 0 0-2-2H4zm1 2h2v2H5V7zm4 0h2v2H9V7zm4 0h2v2h-2V7zM5 13h2v2H5v-2zm3-3.5 3.5 2-3.5 2v-4z"/>
+          <path d="M13.5 11.2a1.5 1.5 0 0 0-1.8 1.1l-1.4 5.5a1.5 1.5 0 0 0 1.1 1.8l5.5 1.4a1.5 1.5 0 0 0 1.8-1.1l1.4-5.5a1.5 1.5 0 0 0-1.1-1.8l-5.5-1.4zm.7 1.8 4.2 1.1-.8 3.2-1.4-1.8-1.5 1.1-.9-1.2-1.1 1.4.5-2.1 1-1.7z"/>
         </svg>
       </div>
-      <h1 class="text-xl font-bold text-black mb-2">Extract Peak Workout Shots</h1>
-      <p class="text-xs text-[#737373] mb-7 leading-relaxed">
-        Upload your workout clip. AI automatically selects the sharpest frames and peak moments with IG & TikTok presets.
+      <h1 class="text-xl font-bold text-white mb-2">ดึงช็อตเด็ดจากวิดีโอ</h1>
+      <p class="text-xs text-[#a8a8a8] mb-7 leading-relaxed">
+        เลือกคลิปออกกำลังกาย AI จะคัดเลือกเฟรมที่คมชัดและจังหวะพีคที่สุดให้อัตโนมัติ พร้อมแต่งโทน IG & TikTok
       </p>
 
-      <label for="video-input" class="w-full py-3.5 px-6 rounded-xl ig-gradient text-white font-semibold text-sm shadow-md cursor-pointer active:scale-95 transition flex items-center justify-center gap-2">
+      <label for="video-input" class="w-full py-3.5 px-6 rounded-xl brand-red-gradient text-white font-bold text-sm shadow-lg shadow-[#E3000B]/25 cursor-pointer active:scale-95 transition flex items-center justify-center gap-2">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
         </svg>
-        <span>Upload Video</span>
+        <span>Upload วิดีโอ</span>
       </label>
       <input id="video-input" type="file" accept="video/*" class="hidden" />
 
-      <div id="footer-version-text" class="mt-6 text-[11px] font-mono text-[#8e8e8e]">
-        PeakShot AI • v1.5.0 (IG Light Studio)
+      <div id="footer-version-text" class="mt-6 text-[11px] font-mono text-[#737373]">
+        PeakShot AI • v1.5.0 (Red Edition)
       </div>
     </div>
   </main>
 
   <!-- SCREEN 2: WORKSPACE VIEW -->
-  <div id="workspace-view" class="hidden flex-1 flex flex-col max-w-xl w-full mx-auto pb-12 bg-white">
+  <div id="workspace-view" class="hidden flex-1 flex flex-col max-w-xl w-full mx-auto pb-12">
 
     <!-- STEP 2A: VIDEO PLAYER & AI SCANNER -->
     <section id="scanner-section" class="p-4 flex flex-col gap-4">
-      <div class="ig-card rounded-2xl overflow-hidden flex flex-col shadow-sm">
-        <div class="px-4 py-3 border-b border-[#dbdbdb] flex items-center justify-between bg-white">
+      <div class="app-card rounded-2xl overflow-hidden flex flex-col">
+        <div class="px-4 py-3 border-b border-[#262626] flex items-center justify-between">
           <div>
-            <div id="video-filename" class="text-xs font-semibold text-black truncate max-w-[240px]">video.mp4</div>
-            <div id="video-meta" class="text-[11px] text-[#737373] mt-0.5">Reading video metadata...</div>
+            <div id="video-filename" class="text-xs font-semibold text-white truncate max-w-[240px]">video.mp4</div>
+            <div id="video-meta" class="text-[11px] text-[#a8a8a8] mt-0.5">กำลังอ่านข้อมูลวิดีโอ...</div>
           </div>
         </div>
 
-        <div class="relative bg-[#fafafa] flex items-center justify-center min-h-[260px] max-h-[52vh]">
+        <div class="relative bg-black flex items-center justify-center min-h-[260px] max-h-[52vh]">
           <video id="main-video" class="w-full max-h-[52vh] object-contain bg-black" playsinline webkit-playsinline muted preload="auto" poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="></video>
-          <div id="video-loading-overlay" class="absolute inset-0 bg-white/90 flex flex-col items-center justify-center gap-2">
-            <div class="w-8 h-8 border-2 border-black/15 border-t-black rounded-full animate-spin"></div>
-            <span class="text-xs text-[#737373]">Loading first video frame...</span>
+          <div id="video-loading-overlay" class="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-2">
+            <div class="w-8 h-8 border-2 border-white/20 border-t-[#E3000B] rounded-full animate-spin"></div>
+            <span class="text-xs text-[#a8a8a8]">กำลังเตรียมเฟรมแรกของวิดีโอ...</span>
           </div>
         </div>
 
-        <div class="p-4 bg-white border-t border-[#dbdbdb] flex flex-col gap-3">
-          <div class="flex items-center gap-3 text-[11px] text-[#737373] font-mono">
+        <div class="p-4 bg-[#121212] flex flex-col gap-3">
+          <div class="flex items-center gap-3 text-[11px] text-[#a8a8a8] font-mono">
             <span id="time-current">00:00.0</span>
             <input id="video-scrubber" type="range" min="0" max="100" step="0.01" value="0" class="flex-1" />
             <span id="time-total">00:00.0</span>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
-            <button onclick="togglePlay()" class="py-2 rounded-xl bg-[#efefef] hover:bg-[#e5e5e5] text-black text-xs font-semibold active:scale-95 transition">
-              Play / Pause
+            <button onclick="togglePlay()" class="py-2 rounded-xl bg-[#1c1c1e] hover:bg-[#262626] text-white text-xs font-medium border border-[#262626] active:scale-95 transition">
+              เล่น/หยุด
             </button>
-            <button onclick="stepVideo(-0.05)" class="py-2 rounded-xl bg-[#efefef] hover:bg-[#e5e5e5] text-black text-xs font-semibold active:scale-95 transition">
+            <button onclick="stepVideo(-0.05)" class="py-2 rounded-xl bg-[#1c1c1e] hover:bg-[#262626] text-white text-xs font-medium border border-[#262626] active:scale-95 transition">
               -0.05s
             </button>
-            <button onclick="stepVideo(0.05)" class="py-2 rounded-xl bg-[#efefef] hover:bg-[#e5e5e5] text-black text-xs font-semibold active:scale-95 transition">
+            <button onclick="stepVideo(0.05)" class="py-2 rounded-xl bg-[#1c1c1e] hover:bg-[#262626] text-white text-xs font-medium border border-[#262626] active:scale-95 transition">
               +0.05s
             </button>
           </div>
 
-          <button onclick="captureCurrentFrame()" class="w-full py-2.5 rounded-xl bg-[#efefef] hover:bg-[#e5e5e5] text-black text-xs font-semibold flex items-center justify-center gap-2 active:scale-95 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button onclick="captureCurrentFrame()" class="w-full py-2.5 rounded-xl bg-[#1c1c1e] hover:bg-[#262626] text-white text-xs font-semibold border border-[#E3000B]/50 flex items-center justify-center gap-2 active:scale-95 transition">
+            <svg class="w-4 h-4 text-[#FF3B44]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
               <circle cx="12" cy="13" r="3" />
             </svg>
-            <span>Capture Frame</span>
+            <span>แคปช็อตนี้</span>
           </button>
         </div>
       </div>
 
       <!-- AI Auto Scan Card -->
-      <div class="ig-card rounded-2xl p-4 flex flex-col gap-3.5 shadow-sm">
+      <div class="app-card rounded-2xl p-4 flex flex-col gap-3.5">
         <div class="flex items-center justify-between">
-          <span class="text-sm font-bold text-black">AI Auto Shot Scanner</span>
-          <span id="scan-default-label" class="text-[11px] text-[#737373]">Default: 12 shots</span>
+          <span class="text-sm font-bold text-white">AI สแกนหาช็อตเด็ดอัตโนมัติ</span>
+          <span id="scan-default-label" class="text-[11px] text-[#a8a8a8]">ค่าเริ่มต้น 12 ภาพ</span>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[11px] text-[#737373]">Number of Shots</label>
-            <select id="shot-count-select" onchange="savePreferences()" class="bg-[#fafafa] text-black text-xs font-medium px-3 py-2.5 rounded-xl border border-[#dbdbdb] outline-none">
-              <option value="6">Top 6 Shots</option>
-              <option value="12" selected>Top 12 Shots</option>
-              <option value="16">Top 16 Shots</option>
-              <option value="20">Top 20 Shots</option>
+            <label class="text-[11px] text-[#a8a8a8]">จำนวนภาพที่ต้องการดึง</label>
+            <select id="shot-count-select" onchange="savePreferences()" class="bg-[#1c1c1e] text-white text-xs font-medium px-3 py-2.5 rounded-xl border border-[#262626] outline-none focus:border-[#E3000B]">
+              <option value="6">6 ช็อตที่ดีที่สุด</option>
+              <option value="12" selected>12 ช็อตที่ดีที่สุด</option>
+              <option value="16">16 ช็อตที่ดีที่สุด</option>
+              <option value="20">20 ช็อตที่ดีที่สุด</option>
             </select>
           </div>
           <div class="flex flex-col gap-1.5">
-            <label class="text-[11px] text-[#737373]">Detection Mode</label>
-            <select id="scan-mode-select" onchange="savePreferences()" class="bg-[#fafafa] text-black text-xs font-medium px-3 py-2.5 rounded-xl border border-[#dbdbdb] outline-none">
-              <option value="peak_sharp" selected>Peak Hold + Sharpness</option>
-              <option value="sharp_only">Max Sharpness Only</option>
-              <option value="even_spread">Even Timeline Spread</option>
+            <label class="text-[11px] text-[#a8a8a8]">โหมดการวิเคราะห์จังหวะ</label>
+            <select id="scan-mode-select" onchange="savePreferences()" class="bg-[#1c1c1e] text-white text-xs font-medium px-3 py-2.5 rounded-xl border border-[#262626] outline-none focus:border-[#E3000B]">
+              <option value="peak_sharp" selected>จุดค้างท่า + คมชัด</option>
+              <option value="sharp_only">คมชัดสูงสุดทุกช่วง</option>
+              <option value="even_spread">กระจายเท่ากันทั้งคลิป</option>
             </select>
           </div>
         </div>
 
-        <button id="btn-start-scan" onclick="startAutoScan()" class="w-full py-3.5 rounded-xl ig-gradient text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 active:scale-95 transition">
+        <button id="btn-start-scan" onclick="startAutoScan()" class="w-full py-3.5 rounded-xl brand-red-gradient text-white font-bold text-sm shadow-lg shadow-[#E3000B]/25 flex items-center justify-center gap-2 active:scale-95 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
-          <span id="btn-scan-text">Scan Best Shots (12)</span>
+          <span id="btn-scan-text">สแกนหาช็อตเด็ด (12 ภาพ)</span>
         </button>
 
         <div id="scan-progress-box" class="hidden flex flex-col gap-2 pt-1">
-          <div class="flex justify-between text-[11px] text-[#737373]">
-            <span id="scan-status-text">Analyzing video frames...</span>
-            <span id="scan-percent-text">0%</span>
+          <div class="flex justify-between text-[11px] text-[#a8a8a8]">
+            <span id="scan-status-text">กำลังวิเคราะห์เฟรมภาพ...</span>
+            <span id="scan-percent-text" class="text-[#FF3B44] font-bold">0%</span>
           </div>
-          <div class="w-full h-1.5 bg-[#efefef] rounded-full overflow-hidden">
-            <div id="scan-progress-bar" class="h-full ig-gradient transition-all duration-150" style="width: 0%"></div>
+          <div class="w-full h-1.5 bg-[#262626] rounded-full overflow-hidden">
+            <div id="scan-progress-bar" class="h-full brand-red-gradient transition-all duration-150" style="width: 0%"></div>
           </div>
         </div>
       </div>
@@ -238,27 +239,27 @@
     <!-- STEP 2B: GALLERY SECTION -->
     <section id="gallery-section" class="hidden p-4 flex flex-col gap-4">
       <div class="flex items-center justify-between">
-        <button onclick="backToScanner()" class="text-xs font-semibold text-[#0095f6] flex items-center gap-1 active:opacity-75">
-          <span>← Back to Video / Rescan</span>
+        <button onclick="backToScanner()" class="text-xs font-semibold text-[#FF3B44] flex items-center gap-1 active:opacity-75">
+          <span>← กลับไปหน้าวิดีโอ / สแกนใหม่</span>
         </button>
-        <span id="gallery-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#efefef] text-black">0 shots</span>
+        <span id="gallery-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#1c1c1e] text-white border border-[#262626]">0 ภาพ</span>
       </div>
 
-      <div class="ig-card rounded-2xl p-4 flex flex-col gap-3 shadow-sm">
+      <div class="app-card rounded-2xl p-4 flex flex-col gap-3">
         <div>
-          <h2 class="text-base font-bold text-black">Peak Shots Gallery</h2>
-          <p class="text-[11px] text-[#737373] mt-0.5">Tap a photo to edit & crop, or tap the top-right circle to batch select.</p>
+          <h2 class="text-base font-bold text-white">แกลเลอรีช็อตเด็ด</h2>
+          <p class="text-[11px] text-[#a8a8a8] mt-0.5">แตะรูปเพื่อแต่งและครอป หรือติ๊กวงกลมมุมขวาบนเพื่อเลือกหลายภาพ</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-batch-edit" onclick="openBatchEditor()" class="px-3.5 py-2 rounded-xl bg-[#efefef] text-black text-xs font-semibold active:scale-95 transition">
-            Edit Selected (0)
+          <button id="btn-batch-edit" onclick="openBatchEditor()" class="px-3.5 py-2 rounded-xl bg-[#1c1c1e] text-white text-xs font-semibold border border-[#262626] active:scale-95 transition">
+            แก้ไขที่เลือก (0)
           </button>
-          <button onclick="selectAllShots()" class="px-3.5 py-2 rounded-xl bg-[#0095f6] text-white text-xs font-semibold active:scale-95 transition">
-            Select All
+          <button onclick="selectAllShots()" class="px-3.5 py-2 rounded-xl bg-[#E3000B] text-white text-xs font-bold active:scale-95 transition">
+            เลือกทั้งหมด
           </button>
-          <button onclick="clearGallery()" class="px-3 py-2 rounded-xl bg-[#fafafa] text-[#737373] text-xs font-medium border border-[#dbdbdb] active:scale-95 transition">
-            Clear
+          <button onclick="clearGallery()" class="px-3 py-2 rounded-xl bg-[#1c1c1e] text-[#a8a8a8] text-xs font-medium border border-[#262626] active:scale-95 transition">
+            ล้างรายการ
           </button>
         </div>
 
@@ -268,28 +269,28 @@
   </div>
 
   <!-- MODAL: PHOTO EDITOR (FULL-PAGE SCROLL + PAN & PINCH-TO-ZOOM) -->
-  <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-white overflow-y-auto overscroll-contain">
-    <div class="min-h-full flex flex-col max-w-xl mx-auto bg-white">
+  <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-black overflow-y-auto overscroll-contain">
+    <div class="min-h-full flex flex-col max-w-xl mx-auto">
 
       <!-- Sticky Editor Header -->
-      <div class="sticky top-0 z-20 px-4 py-3 border-b border-[#dbdbdb] flex items-center justify-between bg-white/95 backdrop-blur-md">
+      <div class="sticky top-0 z-20 px-4 py-3 border-b border-[#262626] flex items-center justify-between bg-black/95 backdrop-blur-md">
         <div>
           <div class="flex items-center gap-2">
-            <span id="editor-title" class="text-sm font-bold text-black">Edit Peak Shot</span>
-            <span id="editor-batch-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#0095f6] text-white">Batch</span>
+            <span id="editor-title" class="text-sm font-bold text-white">แต่งภาพช็อตเด็ด</span>
+            <span id="editor-batch-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E3000B] text-white">Batch</span>
           </div>
-          <div id="editor-subtitle" class="text-[11px] text-[#737373] mt-0.5">Timestamp: 00:00.0</div>
+          <div id="editor-subtitle" class="text-[11px] text-[#a8a8a8] mt-0.5">Timestamp: 00:00.0</div>
         </div>
-        <button onclick="closeEditor()" class="w-8 h-8 rounded-full bg-[#efefef] text-black flex items-center justify-center font-semibold active:scale-95 transition">
+        <button onclick="closeEditor()" class="w-8 h-8 rounded-full bg-[#1c1c1e] text-white flex items-center justify-center border border-[#262626] active:scale-95 transition">
           ✕
         </button>
       </div>
 
-      <!-- Batch Filmstrip (IG Stories Ring Style) -->
-      <div id="batch-filmstrip-box" class="hidden px-4 py-2.5 bg-[#fafafa] border-b border-[#dbdbdb] flex flex-col gap-2">
+      <!-- Batch Filmstrip (Red Ring Style) -->
+      <div id="batch-filmstrip-box" class="hidden px-4 py-2.5 bg-[#121212] border-b border-[#262626] flex flex-col gap-2">
         <div class="flex items-center justify-between">
-          <span id="batch-filmstrip-label" class="text-[11px] text-[#737373]">Selected Photos:</span>
-          <button onclick="applySettingsToAllSelected()" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-[#0095f6] text-white active:scale-95 transition">
+          <span id="batch-filmstrip-label" class="text-[11px] text-[#a8a8a8]">ชุดรูปภาพที่เลือก:</span>
+          <button onclick="applySettingsToAllSelected()" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#E3000B] text-white active:scale-95 transition">
             ✓ Apply to All
           </button>
         </div>
@@ -297,45 +298,45 @@
       </div>
 
       <!-- Interactive Pan & Zoom Canvas Preview Area -->
-      <div class="w-full bg-[#fafafa] flex flex-col items-center justify-center px-4 pt-4 pb-2">
+      <div class="w-full bg-black flex flex-col items-center justify-center px-4 pt-4 pb-2">
         <div class="relative flex items-center justify-center">
-          <canvas id="editor-canvas" style="touch-action: none;" class="max-w-full max-h-[55vh] rounded-xl shadow-md border border-[#dbdbdb] cursor-grab active:cursor-grabbing"></canvas>
+          <canvas id="editor-canvas" style="touch-action: none;" class="max-w-full max-h-[55vh] rounded-xl shadow-2xl border border-[#262626] cursor-grab active:cursor-grabbing"></canvas>
         </div>
-        <div id="pan-zoom-hint" class="mt-2 text-[11px] text-[#737373] flex items-center gap-1.5">
-          <span>Drag to pan • Pinch to zoom</span>
+        <div id="pan-zoom-hint" class="mt-2 text-[11px] text-[#a8a8a8] flex items-center gap-1.5">
+          <span>ลากนิ้วบนภาพเพื่อเลื่อนขึ้น-ลง-ซ้าย-ขวา • จีบนิ้วเพื่อซูม</span>
         </div>
       </div>
 
       <!-- Bottom Controls: 3 Icon Tabs + Collapsible Submenus -->
-      <div class="flex-1 bg-white border-t border-[#dbdbdb] p-4 pb-10 flex flex-col gap-3.5">
+      <div class="flex-1 bg-[#121212] border-t border-[#262626] p-4 pb-10 flex flex-col gap-3.5 rounded-t-2xl">
         
         <!-- Submenu 1: Aspect Ratio + Zoom Slider & Reset Position -->
         <div id="submenu-ratio" class="hidden flex flex-col gap-3 pb-1">
           <div class="grid grid-cols-4 gap-2">
-            <button onclick="setAspectRatio('full')" data-ratio="full" class="ratio-btn py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb] flex flex-col items-center">
+            <button onclick="setAspectRatio('full')" data-ratio="full" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
               <span class="font-bold">Full</span>
-              <span class="text-[10px] text-[#737373]">Original</span>
+              <span class="text-[10px] text-[#a8a8a8]">ต้นฉบับ</span>
             </button>
-            <button onclick="setAspectRatio('4:5')" data-ratio="4:5" class="ratio-btn py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb] flex flex-col items-center">
+            <button onclick="setAspectRatio('4:5')" data-ratio="4:5" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
               <span class="font-bold">4:5</span>
-              <span class="text-[10px] text-[#737373]">IG Post</span>
+              <span class="text-[10px] text-[#a8a8a8]">IG Post</span>
             </button>
-            <button onclick="setAspectRatio('9:16')" data-ratio="9:16" class="ratio-btn py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb] flex flex-col items-center">
+            <button onclick="setAspectRatio('9:16')" data-ratio="9:16" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
               <span class="font-bold">9:16</span>
-              <span class="text-[10px] text-[#737373]">Reels/Story</span>
+              <span class="text-[10px] text-[#a8a8a8]">Reels/Story</span>
             </button>
-            <button onclick="setAspectRatio('1:1')" data-ratio="1:1" class="ratio-btn py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb] flex flex-col items-center">
+            <button onclick="setAspectRatio('1:1')" data-ratio="1:1" class="ratio-btn py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626] flex flex-col items-center">
               <span class="font-bold">1:1</span>
-              <span class="text-[10px] text-[#737373]">Square</span>
+              <span class="text-[10px] text-[#a8a8a8]">จัตุรัส</span>
             </button>
           </div>
 
           <!-- Zoom Slider & Center Reset -->
-          <div class="bg-[#fafafa] rounded-xl p-3 border border-[#dbdbdb] flex flex-col gap-2">
+          <div class="bg-[#1c1c1e] rounded-xl p-3 border border-[#262626] flex flex-col gap-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-[#737373]">Zoom: <strong id="val-zoom" class="text-black font-mono">1.00x</strong></span>
-              <button onclick="resetPanZoom()" class="text-[11px] font-semibold text-[#0095f6] active:opacity-75">
-                Center / Reset Zoom
+              <span class="text-[#a8a8a8]">ซูมเข้า-ออก (Zoom): <strong id="val-zoom" class="text-white font-mono">1.00x</strong></span>
+              <button onclick="resetPanZoom()" class="text-[11px] font-semibold text-[#FF3B44] active:opacity-75">
+                จัดกึ่งกลาง / รีเซ็ตซูม
               </button>
             </div>
             <input id="slider-zoom" type="range" min="1" max="3" step="0.02" value="1" oninput="updateZoomFromSlider(this.value)" />
@@ -344,43 +345,43 @@
 
         <!-- Submenu 2: 8 Filters -->
         <div id="submenu-filter" class="hidden flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button onclick="setFilter('normal')" data-filter="normal" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb]">Normal</button>
-          <button onclick="setFilter('ig_clarendon')" data-filter="ig_clarendon" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb]">IG Clarendon</button>
-          <button onclick="setFilter('ig_juno')" data-filter="ig_juno" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb]">IG Juno</button>
-          <button onclick="setFilter('ig_lark')" data-filter="ig_lark" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb]">IG Lark</button>
-          <button onclick="setFilter('tt_vivid')" data-filter="tt_vivid" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb]">TikTok Vivid</button>
-          <button onclick="setFilter('tt_gym')" data-filter="tt_gym" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb]">TikTok Gym Pump</button>
-          <button onclick="setFilter('tt_warm')" data-filter="tt_warm" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb]">TikTok Golden</button>
-          <button onclick="setFilter('bw_noir')" data-filter="bw_noir" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#fafafa] text-black text-xs font-medium border border-[#dbdbdb]">B&W Noir</button>
+          <button onclick="setFilter('normal')" data-filter="normal" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626]">ปกติ</button>
+          <button onclick="setFilter('ig_clarendon')" data-filter="ig_clarendon" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626]">IG Clarendon</button>
+          <button onclick="setFilter('ig_juno')" data-filter="ig_juno" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626]">IG Juno</button>
+          <button onclick="setFilter('ig_lark')" data-filter="ig_lark" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626]">IG Lark</button>
+          <button onclick="setFilter('tt_vivid')" data-filter="tt_vivid" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626]">TikTok Vivid</button>
+          <button onclick="setFilter('tt_gym')" data-filter="tt_gym" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626]">TikTok Gym Pump</button>
+          <button onclick="setFilter('tt_warm')" data-filter="tt_warm" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626]">TikTok Golden</button>
+          <button onclick="setFilter('bw_noir')" data-filter="bw_noir" class="filter-btn shrink-0 px-3.5 py-2.5 rounded-xl bg-[#1c1c1e] text-white text-xs font-medium border border-[#262626]">ขาวดำ Noir</button>
         </div>
 
         <!-- Submenu 3: Adjustments -->
         <div id="submenu-adjust" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 pb-1">
           <div class="flex flex-col gap-1.5">
             <div class="flex justify-between text-xs">
-              <span class="text-[#737373]">Lux</span>
-              <span id="val-lux" class="text-black font-mono">0</span>
+              <span class="text-[#a8a8a8]">Lux (คมชัดมิติ)</span>
+              <span id="val-lux" class="text-white font-mono">0</span>
             </div>
             <input id="slider-lux" type="range" min="0" max="100" value="0" oninput="updateAdjustment('lux', this.value)" />
           </div>
           <div class="flex flex-col gap-1.5">
             <div class="flex justify-between text-xs">
-              <span class="text-[#737373]">Warmth</span>
-              <span id="val-warmth" class="text-black font-mono">0</span>
+              <span class="text-[#a8a8a8]">Warmth (อุณหภูมิ)</span>
+              <span id="val-warmth" class="text-white font-mono">0</span>
             </div>
             <input id="slider-warmth" type="range" min="-50" max="50" value="0" oninput="updateAdjustment('warmth', this.value)" />
           </div>
           <div class="flex flex-col gap-1.5">
             <div class="flex justify-between text-xs">
-              <span class="text-[#737373]">Highlights</span>
-              <span id="val-highlights" class="text-black font-mono">0</span>
+              <span class="text-[#a8a8a8]">Highlights</span>
+              <span id="val-highlights" class="text-white font-mono">0</span>
             </div>
             <input id="slider-highlights" type="range" min="-50" max="50" value="0" oninput="updateAdjustment('highlights', this.value)" />
           </div>
           <div class="flex flex-col gap-1.5">
             <div class="flex justify-between text-xs">
-              <span class="text-[#737373]">Shadows</span>
-              <span id="val-shadows" class="text-black font-mono">0</span>
+              <span class="text-[#a8a8a8]">Shadows</span>
+              <span id="val-shadows" class="text-white font-mono">0</span>
             </div>
             <input id="slider-shadows" type="range" min="-50" max="50" value="0" oninput="updateAdjustment('shadows', this.value)" />
           </div>
@@ -388,42 +389,42 @@
 
         <!-- 3 Main Tool Icons -->
         <div class="grid grid-cols-3 gap-2">
-          <button id="tab-btn-ratio" onclick="toggleToolTab('ratio')" class="tool-tab-btn py-2.5 rounded-xl bg-[#fafafa] text-[#737373] border border-[#dbdbdb] flex flex-col items-center justify-center gap-1 transition">
+          <button id="tab-btn-ratio" onclick="toggleToolTab('ratio')" class="tool-tab-btn py-2.5 rounded-xl bg-[#1c1c1e] text-[#a8a8a8] border border-[#262626] flex flex-col items-center justify-center gap-1 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 2v14a2 2 0 002 2h14M18 22V8a2 2 0 00-2-2H2" />
             </svg>
-            <span class="text-[11px] font-medium">Ratio</span>
+            <span class="text-[11px] font-medium">สัดส่วน</span>
           </button>
 
-          <button id="tab-btn-filter" onclick="toggleToolTab('filter')" class="tool-tab-btn py-2.5 rounded-xl bg-[#fafafa] text-[#737373] border border-[#dbdbdb] flex flex-col items-center justify-center gap-1 transition">
+          <button id="tab-btn-filter" onclick="toggleToolTab('filter')" class="tool-tab-btn py-2.5 rounded-xl bg-[#1c1c1e] text-[#a8a8a8] border border-[#262626] flex flex-col items-center justify-center gap-1 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18" />
             </svg>
-            <span class="text-[11px] font-medium">Filters</span>
+            <span class="text-[11px] font-medium">ฟิลเตอร์</span>
           </button>
 
-          <button id="tab-btn-adjust" onclick="toggleToolTab('adjust')" class="tool-tab-btn py-2.5 rounded-xl bg-[#fafafa] text-[#737373] border border-[#dbdbdb] flex flex-col items-center justify-center gap-1 transition">
+          <button id="tab-btn-adjust" onclick="toggleToolTab('adjust')" class="tool-tab-btn py-2.5 rounded-xl bg-[#1c1c1e] text-[#a8a8a8] border border-[#262626] flex flex-col items-center justify-center gap-1 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
               <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
               <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
               <line x1="1" y1="14" x2="7" y2="14" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="17" y1="16" x2="23" y2="16" />
             </svg>
-            <span class="text-[11px] font-medium">Adjust</span>
+            <span class="text-[11px] font-medium">ปรับแสง</span>
           </button>
         </div>
 
         <!-- Save & Export Action Buttons -->
         <div class="grid grid-cols-3 gap-2 pt-1">
-          <button onclick="exportShots('jpg')" class="py-3 rounded-xl ig-gradient text-white text-xs font-bold shadow-sm active:scale-95 transition">
-            Save JPG
+          <button onclick="exportShots('jpg')" class="py-3 rounded-xl brand-red-gradient text-white text-xs font-bold shadow-md shadow-[#E3000B]/25 active:scale-95 transition">
+            เซฟ JPG
           </button>
-          <button onclick="exportShots('png')" class="py-3 rounded-xl bg-[#efefef] hover:bg-[#e5e5e5] text-black text-xs font-semibold active:scale-95 transition">
-            Save PNG
+          <button onclick="exportShots('png')" class="py-3 rounded-xl bg-[#1c1c1e] hover:bg-[#262626] text-white text-xs font-semibold border border-[#262626] active:scale-95 transition">
+            เซฟ PNG
           </button>
-          <button onclick="exportShots('zip')" class="py-3 rounded-xl bg-[#0095f6] text-white text-xs font-bold active:scale-95 transition">
-            Save ZIP
+          <button onclick="exportShots('zip')" class="py-3 rounded-xl bg-[#E3000B] hover:bg-[#B30009] text-white text-xs font-bold active:scale-95 transition">
+            เซฟ ZIP
           </button>
         </div>
       </div>
@@ -436,7 +437,7 @@
 
   <script>
     const APP_VERSION = 'v1.5.0';
-    const STORAGE_KEY = 'peakshot_ig_prefs_v1_5';
+    const STORAGE_KEY = 'peakshot_red_prefs_v1_5';
 
     const DEFAULT_PREFS = {
       shotCount: 12,
@@ -464,7 +465,7 @@
 
     document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('header-version-badge').textContent = APP_VERSION;
-      document.getElementById('footer-version-text').textContent = `PeakShot AI • ${APP_VERSION} (IG Light Studio)`;
+      document.getElementById('footer-version-text').textContent = `PeakShot AI • ${APP_VERSION} (Red Edition)`;
       applyPrefsToUI();
       setupCanvasPanZoomGestures();
       if (isCapacitorNative()) {
@@ -507,7 +508,7 @@
       currentPrefs = { ...DEFAULT_PREFS };
       localStorage.removeItem(STORAGE_KEY);
       applyPrefsToUI();
-      showToast(`Preferences reset to defaults (${APP_VERSION})`);
+      showToast(`รีเซ็ตค่าเริ่มต้น (${APP_VERSION}) เรียบร้อยแล้ว`);
     }
 
     function applyPrefsToUI() {
@@ -518,8 +519,8 @@
 
     function updateScanButtonLabel() {
       const count = document.getElementById('shot-count-select').value;
-      document.getElementById('btn-scan-text').textContent = `Scan Best Shots (${count})`;
-      document.getElementById('scan-default-label').textContent = `Default: ${count} shots`;
+      document.getElementById('btn-scan-text').textContent = `สแกนหาช็อตเด็ด (${count} ภาพ)`;
+      document.getElementById('scan-default-label').textContent = `ค่าเริ่มต้น ${count} ภาพ`;
     }
 
     function showToast(msg) {
@@ -546,11 +547,11 @@
     });
 
     const dropZone = document.getElementById('drop-zone');
-    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-[#0095f6]'); });
-    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-[#0095f6]'));
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-[#E3000B]'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-[#E3000B]'));
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('border-[#0095f6]');
+      dropZone.classList.remove('border-[#E3000B]');
       const file = e.dataTransfer.files && e.dataTransfer.files[0];
       if (file) handleVideoFile(file);
     });
@@ -569,14 +570,14 @@
       document.getElementById('video-loading-overlay').classList.remove('hidden');
 
       document.getElementById('video-filename').textContent = file.name;
-      document.getElementById('video-meta').textContent = 'Reading video metadata...';
+      document.getElementById('video-meta').textContent = 'กำลังโหลดข้อมูลวิดีโอ...';
 
       video.src = videoFileUrl;
       video.load();
 
       const updateMetaUI = () => {
         if (video.videoWidth > 0) {
-          const dur = isFinite(video.duration) ? formatTime(video.duration) : 'Ready';
+          const dur = isFinite(video.duration) ? formatTime(video.duration) : 'พร้อมใช้งาน';
           document.getElementById('video-meta').textContent = `${dur} • ${video.videoHeight}p`;
           if (isFinite(video.duration)) {
             scrubber.max = video.duration;
@@ -646,11 +647,11 @@
     });
 
     function captureCurrentFrame() {
-      if (!video.videoWidth) return showToast('Video is still loading');
+      if (!video.videoWidth) return showToast('วิดีโอยังโหลดไม่เสร็จ');
       const shot = grabVideoFrame(video.currentTime, 98);
       shots.unshift(shot);
       showGalleryView();
-      showToast('Frame captured to gallery');
+      showToast('เพิ่มช็อตลงแกลเลอรีแล้ว');
     }
 
     function grabVideoFrame(timeSec, sharpnessScore) {
@@ -684,7 +685,7 @@
     }
 
     async function startAutoScan() {
-      if (!video.videoWidth) return showToast('Please wait for the video to finish loading');
+      if (!video.videoWidth) return showToast('กรุณารอให้วิดีโอโหลดเสร็จสักครู่');
       video.pause();
 
       const targetCount = parseInt(document.getElementById('shot-count-select').value, 10) || 12;
@@ -783,7 +784,7 @@
       progressBox.classList.add('hidden');
 
       showGalleryView();
-      showToast(`Scan complete! Extracted ${shots.length} peak shots`);
+      showToast(`สแกนสำเร็จ! คัดเลือกช็อตเด็ด ${shots.length} ภาพ`);
     }
 
     function seekVideoTo(timeSec) {
@@ -816,24 +817,24 @@
       const grid = document.getElementById('gallery-grid');
       grid.innerHTML = '';
 
-      document.getElementById('gallery-count-badge').textContent = `${shots.length} shots`;
+      document.getElementById('gallery-count-badge').textContent = `${shots.length} ภาพ`;
       const selectedCount = shots.filter(s => s.selected).length;
-      document.getElementById('btn-batch-edit').textContent = `Edit Selected (${selectedCount})`;
+      document.getElementById('btn-batch-edit').textContent = `แก้ไขที่เลือก (${selectedCount})`;
 
       shots.forEach((shot) => {
         const card = document.createElement('div');
-        card.className = 'relative aspect-[4/5] bg-[#fafafa] border border-[#dbdbdb] rounded-lg overflow-hidden cursor-pointer group';
+        card.className = 'relative aspect-[4/5] bg-[#1c1c1e] rounded-lg overflow-hidden cursor-pointer group';
 
         card.innerHTML = `
           <img src="${shot.dataUrl}" class="w-full h-full object-cover" onclick="openSingleEditor('${shot.id}')" />
-          <button onclick="toggleSelectShot(event, '${shot.id}')" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full border-2 flex items-center justify-center transition shadow-sm ${shot.selected ? 'bg-[#0095f6] border-[#0095f6] text-white' : 'bg-black/35 border-white text-transparent'}">
+          <button onclick="toggleSelectShot(event, '${shot.id}')" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full border-2 flex items-center justify-center transition ${shot.selected ? 'bg-[#E3000B] border-[#E3000B] text-white' : 'bg-black/40 border-white/80 text-transparent'}">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </button>
-          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-1.5 py-1 flex items-center justify-between text-[10px] font-mono text-white pointer-events-none">
+          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-1.5 py-1 flex items-center justify-between text-[10px] font-mono text-white pointer-events-none">
             <span>${formatTime(shot.time)}</span>
-            <span class="text-emerald-300 font-bold">${shot.sharpness}%</span>
+            <span class="text-emerald-400 font-bold">${shot.sharpness}%</span>
           </div>
         `;
         grid.appendChild(card);
@@ -856,7 +857,7 @@
     function clearGallery() {
       shots = [];
       backToScanner();
-      showToast('Gallery cleared');
+      showToast('ล้างรายการภาพทั้งหมดแล้ว');
     }
 
     // Editor Modal Logic
@@ -870,7 +871,7 @@
 
     function openBatchEditor() {
       const selected = shots.filter(s => s.selected);
-      if (selected.length === 0) return showToast('Please select at least 1 photo');
+      if (selected.length === 0) return showToast('กรุณาติ๊กเลือกอย่างน้อย 1 ภาพ');
       activeEditorIds = selected.map(s => s.id);
       currentEditingId = activeEditorIds[0];
 
@@ -903,7 +904,7 @@
       const strip = document.getElementById('batch-filmstrip');
       strip.innerHTML = '';
       const idx = activeEditorIds.indexOf(currentEditingId) + 1;
-      document.getElementById('batch-filmstrip-label').textContent = `Selected Photos (${idx}/${activeEditorIds.length}):`;
+      document.getElementById('batch-filmstrip-label').textContent = `ชุดรูปภาพที่เลือก (${idx}/${activeEditorIds.length}):`;
 
       activeEditorIds.forEach((id, index) => {
         const shot = shots.find(s => s.id === id);
@@ -917,10 +918,10 @@
         };
         item.className = 'flex flex-col items-center gap-1 shrink-0';
         item.innerHTML = `
-          <div class="w-12 h-12 rounded-full ${isCurrent ? 'ig-ring' : 'p-[2px] bg-[#dbdbdb]'}">
-            <img src="${shot.dataUrl}" class="w-full h-full rounded-full object-cover border-2 border-white" />
+          <div class="w-12 h-12 rounded-full ${isCurrent ? 'brand-red-ring' : 'p-[2px] bg-[#262626]'}">
+            <img src="${shot.dataUrl}" class="w-full h-full rounded-full object-cover border-2 border-black" />
           </div>
-          <span class="text-[10px] ${isCurrent ? 'text-black font-bold' : 'text-[#737373]'}">${index + 1}</span>
+          <span class="text-[10px] ${isCurrent ? 'text-white font-bold' : 'text-[#a8a8a8]'}">${index + 1}</span>
         `;
         strip.appendChild(item);
       });
@@ -931,20 +932,20 @@
       if (!shot) return;
 
       document.getElementById('editor-title').textContent = activeEditorIds.length > 1
-        ? `Batch Edit (${activeEditorIds.length} photos)`
-        : 'Edit Peak Shot';
-      document.getElementById('editor-subtitle').textContent = `Timestamp: ${formatTime(shot.time)} • Sharpness ${shot.sharpness}%`;
+        ? `แก้ไขพร้อมกัน (${activeEditorIds.length} รูป)`
+        : 'แต่งภาพช็อตเด็ด';
+      document.getElementById('editor-subtitle').textContent = `Timestamp: ${formatTime(shot.time)} • คมชัด ${shot.sharpness}%`;
 
       document.querySelectorAll('.ratio-btn').forEach(btn => {
         const active = btn.dataset.ratio === shot.ratio;
-        btn.classList.toggle('border-[#dc2743]', active);
-        btn.classList.toggle('bg-[#efefef]', active);
+        btn.classList.toggle('border-[#E3000B]', active);
+        btn.classList.toggle('bg-[#262626]', active);
       });
 
       document.querySelectorAll('.filter-btn').forEach(btn => {
         const active = btn.dataset.filter === shot.filter;
-        btn.classList.toggle('border-[#dc2743]', active);
-        btn.classList.toggle('bg-[#efefef]', active);
+        btn.classList.toggle('border-[#E3000B]', active);
+        btn.classList.toggle('bg-[#262626]', active);
       });
 
       document.getElementById('slider-zoom').value = shot.zoom || 1;
@@ -969,10 +970,9 @@
         const btn = document.getElementById(`tab-btn-${tab}`);
         const isOpen = activeToolTab === tab;
         submenu.classList.toggle('hidden', !isOpen);
-        btn.classList.toggle('text-black', isOpen);
-        btn.classList.toggle('bg-[#efefef]', isOpen);
-        btn.classList.toggle('border-black/30', isOpen);
-        btn.classList.toggle('text-[#737373]', !isOpen);
+        btn.classList.toggle('text-white', isOpen);
+        btn.classList.toggle('border-[#E3000B]', isOpen);
+        btn.classList.toggle('text-[#a8a8a8]', !isOpen);
       });
     }
 
@@ -1041,7 +1041,7 @@
           target.shadows = source.shadows;
         }
       });
-      showToast(`Applied edits & crop to all ${activeEditorIds.length} photos`);
+      showToast(`นำการตั้งค่าและตำแหน่งครอปไปใช้กับทั้ง ${activeEditorIds.length} รูปแล้ว`);
     }
 
     // INTERACTIVE PAN & PINCH-TO-ZOOM GESTURES ON EDITOR CANVAS
@@ -1286,7 +1286,7 @@
       const exportList = targetIds.map(id => shots.find(s => s.id === id)).filter(Boolean);
       if (exportList.length === 0) return;
 
-      showToast('Exporting high-resolution files...');
+      showToast('กำลังประมวลผลไฟล์ความละเอียดสูง...');
       const offCanvas = document.getElementById('work-canvas');
 
       try {
@@ -1299,7 +1299,7 @@
             zip.file(`PeakShot_${i + 1}_${Math.round(exportList[i].time * 10)}s.jpg`, base64, { base64: true });
           }
 
-          const zipFilename = `PeakShot_IG_${APP_VERSION}_${Date.now()}.zip`;
+          const zipFilename = `PeakShot_${APP_VERSION}_${Date.now()}.zip`;
 
           if (isCapacitorNative()) {
             const zipBase64 = await zip.generateAsync({ type: 'base64' });
@@ -1307,7 +1307,7 @@
           } else {
             const zipBlob = await zip.generateAsync({ type: 'blob' });
             triggerWebDownload(URL.createObjectURL(zipBlob), zipFilename);
-            showToast(`Downloaded ${zipFilename}`);
+            showToast(`ดาวน์โหลดไฟล์ ${zipFilename} เรียบร้อยแล้ว`);
           }
           return;
         }
@@ -1331,12 +1331,12 @@
         }
 
         showToast(isCapacitorNative()
-          ? `Saved ${savedCount} photo(s) to Gallery (Pictures/PeakShotAI)`
-          : `Downloaded ${savedCount} photo(s)`);
+          ? `บันทึกรูปลงคลังภาพ (Pictures/PeakShotAI) ${savedCount} รูปเรียบร้อย!`
+          : `ดาวน์โหลดรูปภาพ ${savedCount} รูปเรียบร้อยแล้ว`);
 
       } catch (err) {
         console.error(err);
-        showToast('Save failed: ' + (err.message || 'Please check storage permissions'));
+        showToast('เกิดข้อผิดพลาดในการบันทึก: ' + (err.message || 'กรุณาตรวจสอบสิทธิ์คลังภาพ'));
       }
     }
 
@@ -1379,9 +1379,9 @@
 
       if (Share && Share.share) {
         await Share.share({
-          title: 'Save PeakShot AI Photo',
+          title: 'บันทึกรูปภาพ PeakShot AI',
           url: cached.uri,
-          dialogTitle: 'Save or Share Photo'
+          dialogTitle: 'เลือกรูปแบบการบันทึกหรือแชร์'
         });
       }
     }
@@ -1399,9 +1399,9 @@
         await Share.share({
           title: zipFilename,
           url: written.uri,
-          dialogTitle: 'Save or Share ZIP Archive'
+          dialogTitle: 'บันทึกหรือส่งออกไฟล์ ZIP'
         });
-        showToast('Opened ZIP save/share sheet');
+        showToast('เปิดหน้าต่างบันทึกไฟล์ ZIP เรียบร้อยแล้ว');
       } else {
         await Filesystem.writeFile({
           path: `PeakShotAI/${zipFilename}`,
@@ -1409,7 +1409,7 @@
           directory: 'DOCUMENTS',
           recursive: true
         });
-        showToast(`Saved to Documents/PeakShotAI/${zipFilename}`);
+        showToast(`บันทึกไฟล์ลง Documents/PeakShotAI/${zipFilename} แล้ว`);
       }
     }
 
