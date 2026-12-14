@@ -1,6 +1,5 @@
 {
-  "appId": "com.peakshot.ai",
-  "appName": "PeakShot AI",
-  "webDir": "www",
-  "bundledWebRuntime": false
+  "appId": "com.peakshot.app",
+  "appName": "PeakShot",
+  "webDir": "www"
 }
