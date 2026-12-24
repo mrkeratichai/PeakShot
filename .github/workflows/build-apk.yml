@@ -30,37 +30,27 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Set Android App Version to 1.5.0
+      - name: Set Android App Version Automatically
         run: |
           GRADLE_FILE="android/app/build.gradle"
-          sed -i 's/versionCode 1/versionCode 5/' $GRADLE_FILE
-          sed -i 's/versionName "1.0"/versionName "1.5.0"/' $GRADLE_FILE
+          VERSION_CODE=$(( ${{ github.run_number }} + 10 ))
+          echo "Setting versionCode to $VERSION_CODE and versionName to 1.5.1"
+          sed -i "s/versionCode 1/versionCode $VERSION_CODE/" $GRADLE_FILE
+          sed -i 's/versionName "1.0"/versionName "1.5.1"/' $GRADLE_FILE
 
       - name: Add Media Permissions to AndroidManifest.xml
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's/<application/<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" \/>\n    <application/' $MANIFEST
 
-      - name: Generate Fixed Debug Keystore
-        run: |
-          KEYSTORE_PATH="$HOME/.android/debug.keystore"
-          mkdir -p "$HOME/.android"
-          rm -f "$KEYSTORE_PATH"
-          keytool -genkey -v -keystore "$KEYSTORE_PATH" \
-            -storepass android -alias androiddebugkey -keypass android \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
-
       - name: Generate LEGO Red Video-to-Photo App Icon (Design 3)
         run: |
           RES_DIR="android/app/src/main/res"
-          # Remove ALL default Capacitor launcher icons including drawable-v24
           rm -f $RES_DIR/mipmap-*/ic_launcher*.png $RES_DIR/mipmap-*/ic_launcher*.webp
           rm -f $RES_DIR/drawable*/ic_launcher*.xml
 
           mkdir -p $RES_DIR/drawable $RES_DIR/mipmap-anydpi-v26
 
-          # 1. Background: Solid LEGO Signature Red (#E3000B)
           cat << 'EOF' > $RES_DIR/drawable/ic_launcher_background.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
@@ -68,7 +58,6 @@ jobs:
           </shape>
           EOF
 
-          # 2. Foreground: Filmstrip Video Card + Pop-out Tilted Photo Card (White)
           cat << 'EOF' > $RES_DIR/drawable/ic_launcher_foreground.xml
           <?xml version="1.0" encoding="utf-8"?>
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -77,7 +66,6 @@ jobs:
               android:viewportWidth="108"
               android:viewportHeight="108">
 
-              <!-- Back Layer: Video Filmstrip Card with Sprocket Holes & Play Cutout -->
               <path
                   android:fillColor="#FFFFFF"
                   android:fillType="evenOdd"
@@ -92,23 +80,19 @@ jobs:
                       M38.5,56.5 V59.5 H42 V56.5 Z
                       M43,41.5 V52.5 L52,47 Z" />
 
-              <!-- Front Layer: Tilted Pop-out Photo Card (Rotated +14 deg around center 65,61) -->
               <group
                   android:rotation="14"
                   android:pivotX="65"
                   android:pivotY="61">
-                  <!-- Outer White Photo Frame + Inner Picture Cutout -->
                   <path
                       android:fillColor="#FFFFFF"
                       android:fillType="evenOdd"
                       android:pathData="
                           M52,45 H78 A3.5,3.5 0 0,1 81.5,48.5 V74.5 A3.5,3.5 0 0,1 78,78 H52 A3.5,3.5 0 0,1 48.5,74.5 V48.5 A3.5,3.5 0 0,1 52,45 Z
                           M52.5,49 V70.5 H77.5 V49 Z" />
-                  <!-- Mountain Landscape Silhouette inside Photo -->
                   <path
                       android:fillColor="#FFFFFF"
                       android:pathData="M52.5,70.5 L61,59.5 L66.5,65.5 L71,61 L77.5,70.5 Z" />
-                  <!-- Sun Circle inside Photo -->
                   <path
                       android:fillColor="#FFFFFF"
                       android:pathData="M71.5,54.5 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
@@ -116,7 +100,6 @@ jobs:
           </vector>
           EOF
 
-          # 3. Adaptive Icon Config (Standard & Round)
           cat << 'EOF' > $RES_DIR/mipmap-anydpi-v26/ic_launcher.xml
           <?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -127,14 +110,37 @@ jobs:
 
           cp $RES_DIR/mipmap-anydpi-v26/ic_launcher.xml $RES_DIR/mipmap-anydpi-v26/ic_launcher_round.xml
 
-      - name: Build Debug APK
+      - name: Restore Persistent Keystore from Secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/peakshot.jks"
+
+      - name: Build & Sign APK
         working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          APK_IN="app/build/outputs/apk/debug/app-debug.apk"
+          APK_ALIGNED="app/build/outputs/apk/debug/app-aligned.apk"
+          APK_OUT="app/build/outputs/apk/debug/PeakShot-signed.apk"
+          "$BUILD_TOOLS/zipalign" -f 4 "$APK_IN" "$APK_ALIGNED"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$RUNNER_TEMP/peakshot.jks" \
+            --ks-pass "env:KEYSTORE_PASSWORD" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --key-pass "env:KEY_PASSWORD" \
+            --out "$APK_OUT" \
+            "$APK_ALIGNED"
+          "$BUILD_TOOLS/apksigner" verify "$APK_OUT"
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: PeakShot-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/PeakShot-signed.apk
