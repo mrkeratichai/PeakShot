@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>PeakShot v1.5.1</title>
+  <title>PeakShot v1.5.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
@@ -94,7 +94,7 @@
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
         <span class="font-bold text-base tracking-tight text-white">PeakShot</span>
-        <span id="header-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#E3000B]/20 text-[#FF3B44] border border-[#E3000B]/50">v1.5.1</span>
+        <span id="header-version-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#E3000B]/20 text-[#FF3B44] border border-[#E3000B]/50">v1.5.2</span>
       </div>
     </div>
 
@@ -123,7 +123,7 @@
       </div>
       <h1 class="text-xl font-bold text-white mb-2">Extract Peak Shots from Video</h1>
       <p class="text-xs text-[#a8a8a8] mb-7 leading-relaxed">
-        Select a workout clip to automatically capture the sharpest peak frames, ready for IG & TikTok styling.
+        Select a workout clip to automatically capture the sharpest peak frames, ready for IG &amp; TikTok styling.
       </p>
 
       <label for="video-input" class="w-full py-3.5 px-6 rounded-xl brand-red-gradient text-white font-bold text-sm shadow-lg shadow-[#E3000B]/25 cursor-pointer active:scale-95 transition flex items-center justify-center gap-2">
@@ -149,11 +149,26 @@
           </div>
         </div>
 
-        <div class="relative bg-black flex items-center justify-center min-h-[260px] max-h-[52vh]">
+        <div class="relative bg-black flex items-center justify-center min-h-[260px] max-h-[52vh] overflow-hidden">
           <video id="main-video" class="w-full max-h-[52vh] object-contain bg-black" playsinline webkit-playsinline muted preload="auto" poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="></video>
-          <div id="video-loading-overlay" class="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-2">
+
+          <!-- Overlay ตอนกำลังโหลดวิดีโอครั้งแรก -->
+          <div id="video-loading-overlay" class="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-2 z-10">
             <div class="w-8 h-8 border-2 border-white/20 border-t-[#E3000B] rounded-full animate-spin"></div>
             <span class="text-xs text-[#a8a8a8]">Preparing first video frame...</span>
+          </div>
+
+          <!-- Overlay ปิดบังภาพกระพริบตอนกำลังสแกน พร้อมแสดงสถานะ -->
+          <div id="video-scanning-overlay" class="hidden absolute inset-0 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center gap-3 z-20 px-6 text-center">
+            <div class="w-11 h-11 border-[3px] border-white/15 border-t-[#E3000B] rounded-full animate-spin"></div>
+            <div class="flex flex-col gap-1">
+              <span id="scan-overlay-title" class="text-sm font-bold text-white tracking-wide">Scanning...</span>
+              <span id="scan-overlay-subtitle" class="text-[11px] text-[#a8a8a8]">Analyzing motion &amp; sharpness</span>
+            </div>
+            <div class="w-48 h-1.5 bg-[#262626] rounded-full overflow-hidden mt-1">
+              <div id="scan-overlay-bar" class="h-full brand-red-gradient transition-all duration-150" style="width: 0%"></div>
+            </div>
+            <span id="scan-overlay-percent" class="text-xs font-mono font-bold text-[#FF3B44]">0%</span>
           </div>
         </div>
 
@@ -244,7 +259,7 @@
       <div class="app-card rounded-2xl p-4 flex flex-col gap-3">
         <div>
           <h2 class="text-base font-bold text-white">Peak Shots Gallery</h2>
-          <p class="text-[11px] text-[#a8a8a8] mt-0.5">Tap a photo to edit & crop, or check the top-right circle to batch select.</p>
+          <p class="text-[11px] text-[#a8a8a8] mt-0.5">Tap a photo to edit &amp; crop, or check the top-right circle to batch select.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -432,7 +447,7 @@
   <canvas id="work-canvas" class="hidden"></canvas>
 
   <script>
-    const APP_VERSION = 'v1.5.1';
+    const APP_VERSION = 'v1.5.2';
     const STORAGE_KEY = 'peakshot_red_prefs_v1_5';
     const PREVIEW_MAX_DIM = 720;
 
@@ -717,6 +732,26 @@
       };
     }
 
+    function updateScanUI(percent, title, subtitle) {
+      const pct = Math.min(100, Math.max(0, Math.round(percent)));
+
+      const progressBar = document.getElementById('scan-progress-bar');
+      const percentText = document.getElementById('scan-percent-text');
+      const statusText = document.getElementById('scan-status-text');
+      if (progressBar) progressBar.style.width = `${pct}%`;
+      if (percentText) percentText.textContent = `${pct}%`;
+      if (statusText) statusText.textContent = title;
+
+      const ovBar = document.getElementById('scan-overlay-bar');
+      const ovPct = document.getElementById('scan-overlay-percent');
+      const ovTitle = document.getElementById('scan-overlay-title');
+      const ovSub = document.getElementById('scan-overlay-subtitle');
+      if (ovBar) ovBar.style.width = `${pct}%`;
+      if (ovPct) ovPct.textContent = `${pct}%`;
+      if (ovTitle) ovTitle.textContent = title;
+      if (ovSub) ovSub.textContent = subtitle;
+    }
+
     async function startAutoScan() {
       if (!video.videoWidth) return showToast('Please wait for the video to finish loading');
       video.pause();
@@ -727,12 +762,14 @@
 
       const btnScan = document.getElementById('btn-start-scan');
       const progressBox = document.getElementById('scan-progress-box');
-      const progressBar = document.getElementById('scan-progress-bar');
-      const percentText = document.getElementById('scan-percent-text');
+      const scanOverlay = document.getElementById('video-scanning-overlay');
 
       btnScan.disabled = true;
       btnScan.classList.add('opacity-50');
       progressBox.classList.remove('hidden');
+      if (scanOverlay) scanOverlay.classList.remove('hidden');
+
+      updateScanUI(5, 'Preparing video...', 'Initializing frame analyzer');
 
       const sampleCount = Math.min(48, Math.max(targetCount * 2, 24));
       const candidates = [];
@@ -744,81 +781,91 @@
 
       let prevGray = null;
 
-      for (let i = 0; i < sampleCount; i++) {
-        const t = (duration * (i + 0.5)) / sampleCount;
-        await seekVideoTo(t);
+      try {
+        // Stage 1: Scanning (5% -> 75%)
+        for (let i = 0; i < sampleCount; i++) {
+          const t = (duration * (i + 0.5)) / sampleCount;
+          await seekVideoTo(t);
 
-        aCtx.drawImage(video, 0, 0, analysisCanvas.width, analysisCanvas.height);
-        const imgData = aCtx.getImageData(0, 0, analysisCanvas.width, analysisCanvas.height).data;
+          aCtx.drawImage(video, 0, 0, analysisCanvas.width, analysisCanvas.height);
+          const imgData = aCtx.getImageData(0, 0, analysisCanvas.width, analysisCanvas.height).data;
 
-        let edgeSum = 0;
-        let motionDiff = 0;
-        const w = analysisCanvas.width;
-        const h = analysisCanvas.height;
-        const gray = new Float32Array(w * h);
+          let edgeSum = 0;
+          let motionDiff = 0;
+          const w = analysisCanvas.width;
+          const h = analysisCanvas.height;
+          const gray = new Float32Array(w * h);
 
-        for (let p = 0, idx = 0; p < imgData.length; p += 4, idx++) {
-          const g = 0.299 * imgData[p] + 0.587 * imgData[p + 1] + 0.114 * imgData[p + 2];
-          gray[idx] = g;
-          if (prevGray) motionDiff += Math.abs(g - prevGray[idx]);
+          for (let p = 0, idx = 0; p < imgData.length; p += 4, idx++) {
+            const g = 0.299 * imgData[p] + 0.587 * imgData[p + 1] + 0.114 * imgData[p + 2];
+            gray[idx] = g;
+            if (prevGray) motionDiff += Math.abs(g - prevGray[idx]);
+          }
+
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const idx = y * w + x;
+              const lap = Math.abs(4 * gray[idx] - gray[idx - 1] - gray[idx + 1] - gray[idx - w] - gray[idx + w]);
+              edgeSum += lap;
+            }
+          }
+
+          const stability = prevGray ? Math.max(0, 100 - (motionDiff / (w * h))) : 80;
+          prevGray = gray;
+
+          const sharpness = edgeSum / (w * h);
+          const score = mode === 'sharp_only' ? sharpness : (sharpness * 0.7 + stability * 0.3);
+
+          candidates.push({
+            time: t,
+            score,
+            sharpnessPct: Math.min(99, Math.max(85, Math.round(85 + (sharpness / 25) * 14)))
+          });
+
+          const scanPct = 5 + ((i + 1) / sampleCount) * 70;
+          updateScanUI(scanPct, 'Scanning...', `Analyzing frame ${i + 1} of ${sampleCount}`);
         }
 
-        for (let y = 1; y < h - 1; y++) {
-          for (let x = 1; x < w - 1; x++) {
-            const idx = y * w + x;
-            const lap = Math.abs(4 * gray[idx] - gray[idx - 1] - gray[idx + 1] - gray[idx - w] - gray[idx + w]);
-            edgeSum += lap;
+        // Stage 2: Ranking / Selecting
+        updateScanUI(78, 'Selecting peak shots...', 'Filtering sharpest moments');
+
+        let picked = [];
+        if (mode === 'even_spread') {
+          const step = candidates.length / targetCount;
+          for (let i = 0; i < targetCount; i++) {
+            picked.push(candidates[Math.min(candidates.length - 1, Math.floor(i * step))]);
+          }
+        } else {
+          const bucketSize = candidates.length / targetCount;
+          for (let b = 0; b < targetCount; b++) {
+            const start = Math.floor(b * bucketSize);
+            const end = Math.min(candidates.length, Math.floor((b + 1) * bucketSize));
+            let best = candidates[start];
+            for (let k = start + 1; k < end; k++) {
+              if (candidates[k].score > best.score) best = candidates[k];
+            }
+            if (best) picked.push(best);
           }
         }
 
-        const stability = prevGray ? Math.max(0, 100 - (motionDiff / (w * h))) : 80;
-        prevGray = gray;
-
-        const sharpness = edgeSum / (w * h);
-        const score = mode === 'sharp_only' ? sharpness : (sharpness * 0.7 + stability * 0.3);
-
-        candidates.push({
-          time: t,
-          score,
-          sharpnessPct: Math.min(99, Math.max(85, Math.round(85 + (sharpness / 25) * 14)))
-        });
-
-        const pct = Math.round(((i + 1) / sampleCount) * 100);
-        progressBar.style.width = `${pct}%`;
-        percentText.textContent = `${pct}%`;
-      }
-
-      let picked = [];
-      if (mode === 'even_spread') {
-        const step = candidates.length / targetCount;
-        for (let i = 0; i < targetCount; i++) {
-          picked.push(candidates[Math.min(candidates.length - 1, Math.floor(i * step))]);
+        // Stage 3: Extracting HD Photos (80% -> 100%)
+        clearShotsMemory();
+        for (let i = 0; i < picked.length; i++) {
+          const item = picked[i];
+          await seekVideoTo(item.time);
+          shots.push(grabVideoFrame(item.time, item.sharpnessPct));
+          const extractPct = 80 + ((i + 1) / picked.length) * 20;
+          updateScanUI(extractPct, 'Extracting photos...', `Capturing shot ${i + 1} of ${picked.length}`);
         }
-      } else {
-        const bucketSize = candidates.length / targetCount;
-        for (let b = 0; b < targetCount; b++) {
-          const start = Math.floor(b * bucketSize);
-          const end = Math.min(candidates.length, Math.floor((b + 1) * bucketSize));
-          let best = candidates[start];
-          for (let k = start + 1; k < end; k++) {
-            if (candidates[k].score > best.score) best = candidates[k];
-          }
-          if (best) picked.push(best);
-        }
+
+        showGalleryView();
+        showToast(`Scan complete! Extracted ${shots.length} peak shots`);
+      } finally {
+        btnScan.disabled = false;
+        btnScan.classList.remove('opacity-50');
+        progressBox.classList.add('hidden');
+        if (scanOverlay) scanOverlay.classList.add('hidden');
       }
-
-      clearShotsMemory();
-      for (const item of picked) {
-        await seekVideoTo(item.time);
-        shots.push(grabVideoFrame(item.time, item.sharpnessPct));
-      }
-
-      btnScan.disabled = false;
-      btnScan.classList.remove('opacity-50');
-      progressBox.classList.add('hidden');
-
-      showGalleryView();
-      showToast(`Scan complete! Extracted ${shots.length} peak shots`);
     }
 
     function seekVideoTo(timeSec) {
